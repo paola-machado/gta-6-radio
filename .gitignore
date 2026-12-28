@@ -2,4 +2,4 @@ node_modules/
 *.log
 .DS_Store
 public/playlist-config.json
-public/palms.png
+public/palm.png

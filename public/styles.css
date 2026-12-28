@@ -78,25 +78,14 @@ legend,
   opacity: 0.24;
 }
 
-.palms {
-  position: absolute;
-  top: 0;
-  width: 100%;
-  height: 125%;
-  object-fit: cover;
-  object-position: top;
-  filter: brightness(0.65) saturate(1.8);
-}
-
-.scene:not(.is-drawn) .palm,
-.is-drawn .palms {
-  display: none;
-}
-
 .palm {
   position: absolute;
   aspect-ratio: 2 / 3;
-  background: url('palm.svg') top / contain no-repeat;
+  background: url('palm.png') top / contain no-repeat;
+}
+
+.is-drawn .palm {
+  background-image: url('palm.svg');
 }
 
 .palm-front {
@@ -649,10 +638,6 @@ input[type='range']::-moz-range-thumb {
   .presets {
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
     grid-auto-rows: minmax(3rem, auto);
-  }
-
-  .palms {
-    object-position: 22% top;
   }
 
   .palm-front {
