@@ -9,40 +9,19 @@
     <script type="module" src="app.js"></script>
   </head>
   <body>
+    <div class="scene" id="scene" aria-hidden="true">
+      <span class="glow far"></span>
+      <span class="palm palm-back middle"></span>
+      <span class="palm palm-side middle"></span>
+      <span class="palm palm-front near"></span>
+    </div>
+
     <header>
       <h1>GTA 6 radio</h1>
-      <div class="scene" id="scene" aria-hidden="true">
-        <svg class="shapes">
-          <symbol id="frond" viewBox="0 0 100 60" overflow="visible">
-            <path d="M0 0C18-24 56-28 92 14L80 8l3 13L67 4l1 14L54-1l-2 14L41-5l-4 13L29-6l-6 10L16-5 4 6z"/>
-          </symbol>
-          <symbol id="palm" viewBox="0 0 200 260">
-            <path d="M97 78c10 58 6 120-14 182h22c14-62 14-124 1-184z"/>
-            <g transform="translate(100 78)">
-              <use href="#frond" width="100" height="60"/>
-              <use href="#frond" width="100" height="60" transform="rotate(38)"/>
-              <use href="#frond" width="100" height="60" transform="rotate(-38)"/>
-              <use href="#frond" width="100" height="60" transform="rotate(-72) scale(.85)"/>
-              <use href="#frond" width="100" height="60" transform="scale(-1 1)"/>
-              <use href="#frond" width="100" height="60" transform="scale(-1 1) rotate(38)"/>
-              <use href="#frond" width="100" height="60" transform="scale(-1 1) rotate(-34)"/>
-            </g>
-          </symbol>
-        </svg>
-        <div class="sky">
-          <div class="dial far"><span class="sun" id="sun"></span></div>
-          <div class="dial middle" id="dial"></div>
-        </div>
-        <div class="water">
-          <div class="dial far"><span class="reflection" id="reflection"></span></div>
-        </div>
-        <svg class="palm palm-left near" viewBox="0 0 200 260"><use href="#palm"/></svg>
-        <svg class="palm palm-right near" viewBox="0 0 200 260"><use href="#palm"/></svg>
-      </div>
     </header>
 
     <main>
-      <section class="receiver glass" aria-labelledby="station-name">
+      <section class="receiver" aria-labelledby="station-name">
         <div class="on-air">
           <h2 class="station-name" id="station-name"></h2>
           <p class="station-genre" id="station-genre"></p>
@@ -73,12 +52,12 @@
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12v3H3zM3 11h12v3H3zM3 17h7v3H3zM17 11h3v4h4v3h-4v4h-3v-4h-4v-3h4z"/></svg>
               <span id="playlist-label">Add to playlist</span>
             </button>
-            <label class="volume">
-              <span>Volume</span>
-              <input id="volume" type="range" min="0" max="100" step="5">
-              <output class="volume-value" id="volume-value" for="volume"></output>
-            </label>
           </div>
+          <label class="volume">
+            <span>Volume</span>
+            <input id="volume" type="range" min="0" max="100" step="5">
+            <output class="volume-value" id="volume-value" for="volume"></output>
+          </label>
           <p class="message" id="message" role="alert"></p>
         </div>
 
@@ -88,8 +67,8 @@
         </div>
       </section>
 
-      <fieldset class="stations glass">
-        <legend class="visually-hidden">Stations</legend>
+      <fieldset class="stations">
+        <legend>Radio stations</legend>
         <div class="presets" id="presets"></div>
       </fieldset>
     </main>

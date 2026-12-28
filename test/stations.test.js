@@ -2,13 +2,19 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { defaultStationId, stations } from '../public/stations.js';
 
-const glassOverSun = '#594c46';
+const selectedText = '#2a1735';
+const sliderTrack = '#33203f';
 
 const luminance = (hex) => {
   const [r, g, b] = hex.match(/[0-9a-f]{2}/gi)
     .map((pair) => parseInt(pair, 16) / 255)
     .map((value) => (value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4));
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+
+const getContrast = (first, second) => {
+  const [darker, lighter] = [luminance(first), luminance(second)].sort((a, b) => a - b);
+  return (lighter + 0.05) / (darker + 0.05);
 };
 
 test('has the 21 music stations, the two talk stations and The Sniper of La Perle', () => {
@@ -46,7 +52,8 @@ for (const station of stations) {
     });
   });
 
-  test(`${station.name} has a color that large text is readable in, even with the sun behind the glass`, () => {
-    assert.ok((luminance(station.color) + 0.05) / (luminance(glassOverSun) + 0.05) >= 3);
+  test(`${station.name} has a color that works behind selected text and on the sliders`, () => {
+    assert.ok(getContrast(station.color, selectedText) >= 4.5);
+    assert.ok(getContrast(station.color, sliderTrack) >= 3);
   });
 }

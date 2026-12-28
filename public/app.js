@@ -52,7 +52,6 @@ function createElement(tag, className, text = '') {
 }
 
 const getDialShare = (channel) => (channel - 0.5) / stations.length;
-const getDialPosition = (channel) => `${getDialShare(channel) * 100}%`;
 
 function renderView() {
   viewFrame = undefined;
@@ -63,13 +62,8 @@ function renderView() {
   $('scene').style.setProperty('--view-y', view.y);
 }
 
-function buildDial() {
-  for (const { channel } of stations) {
-    const marker = createElement('span', 'marker');
-    marker.dataset.channel = channel;
-    marker.style.left = getDialPosition(channel);
-    $('dial').append(marker);
-  }
+function renderFill(range) {
+  range.style.setProperty('--fill', `${(range.valueAsNumber / Number(range.max)) * 100}%`);
 }
 
 function buildPresets() {
@@ -101,6 +95,7 @@ function buildPresets() {
 }
 
 function renderPosition(position, duration) {
+  renderFill($('position'));
   $('position').setAttribute(
     'aria-valuetext',
     `${formatDuration(position)} of ${formatDuration(duration)}`,
@@ -116,11 +111,6 @@ function render() {
   if (trackKey !== shownTrack) {
     shownTrack = trackKey;
     document.documentElement.style.setProperty('--station', station.color);
-    $('sun').style.left = getDialPosition(station.channel);
-    $('reflection').style.left = getDialPosition(station.channel);
-    for (const marker of $('dial').querySelectorAll('.marker')) {
-      marker.classList.toggle('is-tuned', marker.dataset.channel === String(station.channel));
-    }
     renderView();
     setText($('station-genre'), `${station.genre}, channel ${station.channel}`);
     setText($('station-name'), station.name);
@@ -275,14 +265,15 @@ function goLive() {
 function changeVolume(value) {
   volume = value;
   setText($('volume-value'), `${volume}%`);
+  renderFill($('volume'));
   player?.setVolume(volume);
   saveSettings({ stationId: station.id, volume });
 }
 
-buildDial();
 buildPresets();
 $('volume').value = volume;
 setText($('volume-value'), `${volume}%`);
+renderFill($('volume'));
 render();
 
 $('play').addEventListener('click', () => (isPlaying ? pause() : play()));
