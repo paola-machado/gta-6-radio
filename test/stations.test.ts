@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { defaultStationId, stations } from '../public/stations.ts';
+import { defaultStationId, stations } from '../lib/stations.ts';
 
 const selectedText = '#2a1735';
 const sliderTrack = '#33203f';

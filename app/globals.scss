@@ -1,0 +1,49 @@
+@use '../design-system' as ds;
+
+@property --station {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #{ds.$pink};
+}
+
+:root {
+  --station: #{ds.$pink};
+  --columns: 4;
+  --rows: 6;
+  --row: clamp(2.5rem, 6vh, 3.75rem);
+
+  color-scheme: dark;
+  color: ds.$color-text;
+  background: ds.$color-surface;
+  font-family: ds.$font-body;
+  line-height: ds.$leading-normal;
+  transition: --station ds.$duration-tune ease-out;
+
+  @include ds.from-large {
+    --columns: 6;
+    --rows: 4;
+    --row: clamp(2.5rem, 7.5vh, 5rem);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  @include ds.focus-ring;
+}

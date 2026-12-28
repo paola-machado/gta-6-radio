@@ -1,0 +1,65 @@
+@use '../design-system' as ds;
+
+@mixin palm {
+  position: absolute;
+  aspect-ratio: 2 / 3;
+  background: url('/palm.png') top / contain no-repeat;
+}
+
+.scene {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(20deg, ds.$dusk 15%, ds.$violet 60%, ds.$rose 100%);
+
+  @media (forced-colors: active) {
+    display: none;
+  }
+}
+
+.glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(90% 100% at 100% 0%, var(--station), transparent 75%);
+  opacity: 0.24;
+}
+
+.front {
+  @include palm;
+
+  right: 21vw;
+  bottom: -16vh;
+  height: 78vh;
+
+  @include ds.below-medium {
+    right: -20vw;
+    height: 60vh;
+  }
+}
+
+.side {
+  @include palm;
+
+  right: -7vw;
+  bottom: -22vh;
+  height: 66vh;
+  transform: scaleX(-1);
+
+  @include ds.below-medium {
+    display: none;
+  }
+}
+
+.back {
+  @include palm;
+
+  right: 36vw;
+  bottom: -20vh;
+  height: 48vh;
+  opacity: 0.6;
+
+  @include ds.below-medium {
+    display: none;
+  }
+}

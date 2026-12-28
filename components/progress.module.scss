@@ -1,0 +1,19 @@
+@use '../design-system' as ds;
+
+.progress {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 ds.$space-lg;
+  align-items: center;
+
+  input {
+    flex: 1 1 8rem;
+  }
+}
+
+.remaining {
+  min-width: 4.5rem;
+  font-size: ds.$text-sm;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}

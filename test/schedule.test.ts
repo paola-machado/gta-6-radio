@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { getBroadcast, getDelay } from '../public/schedule.ts';
+import { getBroadcast, getDelay } from '../lib/schedule.ts';
 
 const station = {
   tracks: [

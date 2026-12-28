@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import type { Station } from '../public/stations.ts';
+import type { Station } from '../lib/stations.ts';
 import {
   addListening,
   formatListening,
@@ -8,8 +8,8 @@ import {
   saveStatistics,
   summarize,
   type RankingEntry,
-} from '../public/statistics.ts';
-import { getStationVersion } from '../public/versions.ts';
+} from '../lib/statistics.ts';
+import { getStationVersion } from '../lib/versions.ts';
 
 type TestStation = Pick<Station, 'id' | 'name' | 'tracks'>;
 

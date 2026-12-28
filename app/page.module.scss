@@ -1,0 +1,17 @@
+@use '../design-system' as ds;
+
+.header {
+  padding: ds.$space-lg ds.$space-gutter 0;
+}
+
+.logo {
+  display: block;
+  width: auto;
+  height: 3.5rem;
+}
+
+.main {
+  display: grid;
+  gap: ds.$space-lg;
+  padding: ds.$space-md ds.$space-gutter;
+}

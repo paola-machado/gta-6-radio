@@ -1,0 +1,49 @@
+@use '.' as ds;
+
+.control {
+  @include ds.plain-fieldset;
+  @include ds.display-type;
+
+  display: flex;
+  border: 1px solid ds.$color-border;
+  color: ds.$color-text;
+  background: ds.$color-surface;
+  font-size: ds.$text-md;
+  transform: skewX(-(ds.$slant));
+}
+
+.legend {
+  @include ds.visually-hidden;
+}
+
+.segment {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 3.5rem;
+  min-height: 2rem;
+  padding: 0 0.625rem;
+
+  input {
+    @include ds.covering-input;
+  }
+
+  span {
+    transform: skewX(ds.$slant);
+  }
+
+  &:hover {
+    background: ds.$color-surface-hover;
+  }
+
+  &:has(:checked) {
+    @include ds.forced-colors-selection;
+
+    color: ds.$color-text-on-light;
+    background: ds.$color-surface-active;
+  }
+
+  &:has(:focus-visible) {
+    @include ds.group-focus-ring;
+  }
+}

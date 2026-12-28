@@ -1,0 +1,101 @@
+@use '../design-system' as ds;
+
+.statistics {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+
+  @include ds.from-medium {
+    min-height: calc(var(--row) * var(--rows) + 2.0625rem);
+  }
+}
+
+.title {
+  @include ds.section-title;
+}
+
+.summary {
+  color: ds.$color-text-soft;
+}
+
+.rankings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: ds.$space-md ds.$space-xl;
+  margin-top: ds.$space-sm;
+
+  @include ds.below-medium {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.ranking {
+  display: grid;
+  grid-template: auto 1fr / minmax(0, 1fr);
+  min-width: 0;
+}
+
+.rankingTitle {
+  @include ds.display-type;
+
+  font-size: ds.$text-lg;
+  line-height: ds.$leading-snug;
+}
+
+.list {
+  display: grid;
+  grid-template: repeat(5, minmax(0, 1fr)) / minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  counter-reset: place;
+  list-style: none;
+
+  @include ds.below-medium {
+    grid-template-rows: none;
+    grid-auto-rows: auto;
+  }
+}
+
+.item {
+  @include ds.row-divider;
+
+  display: flex;
+  gap: ds.$space-md;
+  align-items: center;
+  min-height: 1.5rem;
+  line-height: ds.$leading-snug;
+  counter-increment: place;
+
+  &::before {
+    min-width: 1ch;
+    content: counter(place);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @include ds.below-medium {
+    min-height: 2.5rem;
+    padding: ds.$space-2xs 0;
+  }
+}
+
+.name {
+  @include ds.truncate;
+
+  flex: 1;
+  font-weight: ds.$weight-bold;
+
+  @include ds.below-medium {
+    white-space: normal;
+  }
+}
+
+.artist {
+  color: ds.$color-text-soft;
+  font-size: ds.$text-xs;
+  font-weight: 400;
+}
+
+.time {
+  flex: none;
+  font-size: ds.$text-sm;
+  font-variant-numeric: tabular-nums;
+}

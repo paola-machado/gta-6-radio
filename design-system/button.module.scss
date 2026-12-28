@@ -1,0 +1,42 @@
+@use '.' as ds;
+
+.button {
+  @include ds.display-type;
+
+  border: 1px solid ds.$color-border;
+  color: ds.$color-text;
+  background: ds.$color-button;
+  cursor: pointer;
+  transform: skewX(-(ds.$slant));
+
+  &:hover,
+  &.primary {
+    border-color: ds.$color-surface-active;
+    color: ds.$color-text-on-light;
+    background: ds.$color-surface-active;
+  }
+
+  &.primary:hover {
+    background: var(--station);
+  }
+}
+
+.small {
+  min-height: 1.75rem;
+  padding: 0 ds.$space-md;
+  font-size: ds.$text-md;
+}
+
+.medium {
+  min-height: 2.75rem;
+  padding: ds.$space-2xs ds.$space-sm;
+  font-size: ds.$text-lg;
+
+  .content {
+    display: flex;
+    gap: ds.$space-sm;
+    align-items: center;
+    justify-content: center;
+    transform: skewX(ds.$slant);
+  }
+}

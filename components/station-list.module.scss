@@ -1,0 +1,71 @@
+@use '../design-system' as ds;
+
+.stations {
+  @include ds.plain-fieldset;
+}
+
+.heading {
+  @include ds.section-title;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  grid-auto-rows: var(--row);
+  column-gap: ds.$space-lg;
+
+  @include ds.below-medium {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    grid-auto-rows: minmax(3rem, auto);
+  }
+}
+
+.label {
+  @include ds.truncate;
+}
+
+.name {
+  font-size: ds.$text-md;
+  font-weight: ds.$weight-bold;
+}
+
+.track {
+  @include ds.truncate;
+
+  color: ds.$color-text-soft;
+  font-size: ds.$text-xs;
+}
+
+.station {
+  @include ds.row-divider;
+
+  position: relative;
+  display: grid;
+  align-content: center;
+  padding: 0 ds.$space-md;
+  line-height: ds.$leading-snug;
+  cursor: pointer;
+
+  input {
+    @include ds.covering-input;
+  }
+
+  &:hover {
+    background: linear-gradient(90deg, ds.$color-tile-hover, transparent);
+  }
+
+  &:has(:checked) {
+    @include ds.forced-colors-selection;
+
+    color: ds.$color-text-on-light;
+    background: linear-gradient(100deg, ds.$color-surface-active 45%, var(--station));
+
+    .track {
+      color: inherit;
+    }
+  }
+
+  &:has(:focus-visible) {
+    @include ds.group-focus-ring;
+  }
+}

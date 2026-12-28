@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { getBroadcast } from '../public/schedule.ts';
-import type { Track } from '../public/stations.ts';
-import { alignDelay, getStationVersion, getVersionIds, isAligned } from '../public/versions.ts';
+import { getBroadcast } from '../lib/schedule.ts';
+import type { Track } from '../lib/stations.ts';
+import { alignDelay, getStationVersion, getVersionIds, isAligned } from '../lib/versions.ts';
 
 const station: { id: string; tracks: Track[] } = {
   id: 'test-fm',

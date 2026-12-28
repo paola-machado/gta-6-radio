@@ -1,0 +1,17 @@
+@use '../design-system' as ds;
+
+.receiver {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: ds.$space-columns;
+  align-items: center;
+
+  @include ds.below-medium {
+    grid-template-columns: minmax(0, 1fr);
+    gap: ds.$space-lg;
+  }
+}
+
+.announcement {
+  top: 0;
+}

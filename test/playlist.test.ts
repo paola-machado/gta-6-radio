@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { addToPlaylist, describeError, type Send } from '../public/playlist.ts';
+import { addToPlaylist, describeError, type Send } from '../lib/playlist.ts';
 
 const song = { token: 'test-token', playlistId: 'PL&1', videoIds: ['abc'] };
 

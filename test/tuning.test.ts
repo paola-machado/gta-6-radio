@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { getNeighbor } from '../public/tuning.ts';
+import { getNeighbor } from '../lib/tuning.ts';
 
 const stations = [{ id: 'low' }, { id: 'middle' }, { id: 'high' }];
 

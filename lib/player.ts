@@ -34,8 +34,7 @@ declare global {
   }
 }
 
-interface PlayerOptions {
-  element: HTMLElement;
+export interface PlayerEvents {
   onPause: () => void;
   onError: (code: number) => void;
   onBlocked: () => void;
@@ -70,8 +69,13 @@ function loadApi() {
   return apiPromise;
 }
 
-export async function createPlayer({ element, onPause, onError, onBlocked }: PlayerOptions): Promise<Player> {
+export async function createPlayer(
+  screen: HTMLElement,
+  { onPause, onError, onBlocked }: PlayerEvents,
+): Promise<Player> {
   const YT = await loadApi();
+  const element = document.createElement('div');
+  screen.replaceChildren(element);
   let pauseTimer: ReturnType<typeof setTimeout> | undefined;
 
   const player = await new Promise<YouTubePlayer>((resolve) => {

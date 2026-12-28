@@ -21,15 +21,18 @@ Every station plays on a loop by the clock, like in the game. Leave one, come ba
 
 ## Run it
 
-You need [Node.js](https://nodejs.org) 22.18 or newer and an internet connection. There is nothing to install.
+You need [Node.js](https://nodejs.org) 22.18 or newer and an internet connection.
 
 ```
 git clone https://github.com/paola-machado/gta-6-radio.git
 cd gta-6-radio
+npm install
 npm start
 ```
 
-Open http://localhost:2026. Set the `PORT` environment variable to use another port.
+Open http://localhost:2026. To use another port, run `npm start -- -p 3000`.
+
+`npm start` builds the radio first. While you change the code, use `npm run dev` instead, which updates the page as you save.
 
 ## Set up "Add to playlist"
 
@@ -41,7 +44,7 @@ This is optional. You do it once, with your own Google account and playlist.
 4. Copy `public/playlist-config.example.json` to `public/playlist-config.json` and fill it in:
    - `clientId`: your client ID, which ends in `.apps.googleusercontent.com`.
    - `playlistId`: the part after `list=` in your playlist's link.
-5. Reload the page.
+5. Stop the radio and start it again.
 
 Git ignores `public/playlist-config.json`, so your values stay on your computer. Never put the client secret in this project; it is not needed.
 
@@ -49,7 +52,16 @@ Google's window asks to manage your whole YouTube account, because it has no per
 
 ## Change the songs
 
-Stations and songs are in `public/stations.ts`. Each song has a YouTube video id, its length in seconds, a title and an artist. Run `npm test` after a change.
+Stations and songs are in `lib/stations.ts`. Each song has a YouTube video id, its length in seconds, a title and an artist. Run `npm test` after a change.
+
+## How it is built
+
+[Next.js](https://nextjs.org), React, TypeScript and [Sass](https://sass-lang.com).
+
+- `app`: the page.
+- `components`: the parts of the radio.
+- `design-system`: colors, type, spacing and reusable pieces such as buttons and sliders. Styles take their values from here.
+- `lib`: what the radio does, without the interface.
 
 ## Credits
 

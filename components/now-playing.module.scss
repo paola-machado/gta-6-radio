@@ -1,0 +1,29 @@
+@use '../design-system' as ds;
+
+.nowPlaying {
+  min-width: 0;
+}
+
+.station {
+  @include ds.display-type;
+
+  font-size: ds.$text-hero;
+  line-height: ds.$leading-none;
+  text-wrap: balance;
+}
+
+.genre {
+  margin-top: ds.$space-sm;
+  padding-top: ds.$space-sm;
+  border-top: 2px solid;
+
+  @include ds.fading-line(var(--station));
+}
+
+.title {
+  margin-top: ds.$space-md;
+  font-size: ds.$text-xl;
+  font-weight: ds.$weight-bold;
+  line-height: ds.$leading-snug;
+  overflow-wrap: anywhere;
+}

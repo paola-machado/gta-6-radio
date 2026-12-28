@@ -1,0 +1,18 @@
+@use '../design-system' as ds;
+
+.volume {
+  display: flex;
+  gap: ds.$space-md;
+  align-items: center;
+  margin-top: ds.$space-sm;
+
+  input {
+    flex: 1;
+  }
+}
+
+.value {
+  min-width: 3rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}

@@ -1,0 +1,9 @@
+@use '.' as ds;
+
+.notice:not(:empty) {
+  margin-top: ds.$space-sm;
+  padding: ds.$space-md ds.$space-lg;
+  color: ds.$color-text-on-light;
+  background: ds.$color-surface-active;
+  font-weight: ds.$weight-bold;
+}

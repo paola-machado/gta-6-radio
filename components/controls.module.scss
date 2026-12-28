@@ -1,0 +1,28 @@
+@use '../design-system' as ds;
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: ds.$space-xs;
+  margin: ds.$space-sm ds.$space-xs 0;
+
+  > button {
+    flex: 1 1 10.75rem;
+    min-width: 0;
+  }
+}
+
+.transport {
+  display: flex;
+  flex: 2 1 18rem;
+  gap: ds.$space-xs;
+
+  > button {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  > .play {
+    flex-grow: 1.3;
+  }
+}

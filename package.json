@@ -4,9 +4,27 @@
   "private": true,
   "description": "An in-game style radio: stations keep playing on a loop, whether or not you are listening.",
   "type": "module",
-  "engines": { "node": ">=22.18" },
+  "engines": {
+    "node": ">=22.18"
+  },
   "scripts": {
-    "start": "node --disable-warning=ExperimentalWarning server.ts",
-    "test": "node --disable-warning=ExperimentalWarning --test"
+    "dev": "next dev -H 127.0.0.1 -p 2026",
+    "build": "next build",
+    "prestart": "next build",
+    "start": "next start -H 127.0.0.1 -p 2026",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "node --test \"test/*.test.ts\""
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "sass": "^1.109.0",
+    "typescript": "~6.0.3"
   }
 }

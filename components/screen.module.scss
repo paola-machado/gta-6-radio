@@ -1,0 +1,50 @@
+@use '../design-system' as ds;
+
+.viewer {
+  position: relative;
+
+  @include ds.below-medium {
+    margin-top: ds.$space-xl;
+  }
+}
+
+.versions {
+  position: absolute;
+  right: ds.$space-2xs;
+  bottom: calc(100% + #{ds.$space-sm});
+}
+
+.screen {
+  --height: clamp(12.5rem, 100vh - var(--row) * var(--rows) - 11rem, 40rem);
+
+  position: relative;
+  width: min(50vw, var(--height) * 16 / 9);
+  min-height: 200px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: ds.$color-surface-deep;
+
+  @include ds.below-medium {
+    width: 100%;
+  }
+}
+
+.player {
+  height: 100%;
+
+  iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+}
+
+.off {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: end;
+  padding: ds.$space-lg;
+  background: ds.$color-surface-deep;
+}

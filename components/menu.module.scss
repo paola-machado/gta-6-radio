@@ -1,0 +1,13 @@
+@use '../design-system' as ds;
+
+.menu {
+  position: relative;
+  min-width: 0;
+}
+
+.toggle {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: ds.$space-2xs;
+}

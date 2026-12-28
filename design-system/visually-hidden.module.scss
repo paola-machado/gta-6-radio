@@ -1,0 +1,5 @@
+@use '.' as ds;
+
+.hidden {
+  @include ds.visually-hidden;
+}
