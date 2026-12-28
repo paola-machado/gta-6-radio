@@ -1,4 +1,5 @@
 import { createPlayer } from './player.js';
+import { getView } from './parallax.js';
 import { getBroadcast } from './schedule.js';
 import { loadSettings, saveSettings } from './settings.js';
 import { defaultStationId, stations } from './stations.js';
@@ -23,6 +24,8 @@ let lastSync = 0;
 let loadedStart;
 let tuneTimer;
 let shownTrack;
+let pointer;
+let viewFrame;
 
 const describeTrack = (track) =>
   track.artist ? `${track.title} by ${track.artist}` : track.title;
@@ -43,8 +46,16 @@ function createElement(tag, className, text = '') {
   return element;
 }
 
-function getDialPosition(channel) {
-  return `${((channel - 0.5) / stations.length) * 100}%`;
+const getDialShare = (channel) => (channel - 0.5) / stations.length;
+const getDialPosition = (channel) => `${getDialShare(channel) * 100}%`;
+
+function renderView() {
+  viewFrame = undefined;
+  const size = { width: innerWidth, height: innerHeight };
+  const center = { x: size.width / 2, y: size.height / 2 };
+  const view = getView(pointer ?? center, size, getDialShare(station.channel));
+  $('scene').style.setProperty('--view-x', view.x);
+  $('scene').style.setProperty('--view-y', view.y);
 }
 
 function buildDial() {
@@ -97,6 +108,7 @@ function render() {
     for (const marker of $('dial').querySelectorAll('.marker')) {
       marker.classList.toggle('is-tuned', marker.dataset.channel === String(station.channel));
     }
+    renderView();
     setText($('station-genre'), `${station.genre}, channel ${station.channel}`);
     setText($('station-name'), station.name);
     setText($('track-title'), current.title);
@@ -224,6 +236,12 @@ $('presets').addEventListener('click', ({ target }) => {
   if (target.matches('input')) selectStation(target.value);
 });
 $('volume').addEventListener('input', ({ target }) => changeVolume(target.valueAsNumber));
+
+document.addEventListener('pointermove', ({ pointerType, clientX, clientY }) => {
+  if (pointerType !== 'mouse') return;
+  pointer = { x: clientX, y: clientY };
+  viewFrame ??= requestAnimationFrame(renderView);
+});
 
 setInterval(() => {
   render();

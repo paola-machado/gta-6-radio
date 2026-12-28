@@ -11,7 +11,7 @@
   <body>
     <header>
       <h1>GTA 6 radio</h1>
-      <div class="scene" aria-hidden="true">
+      <div class="scene" id="scene" aria-hidden="true">
         <svg class="shapes">
           <symbol id="frond" viewBox="0 0 100 60" overflow="visible">
             <path d="M0 0C18-24 56-28 92 14L80 8l3 13L67 4l1 14L54-1l-2 14L41-5l-4 13L29-6l-6 10L16-5 4 6z"/>
@@ -30,18 +30,19 @@
           </symbol>
         </svg>
         <div class="sky">
-          <div class="dial" id="dial"><span class="sun" id="sun"></span></div>
+          <div class="dial far"><span class="sun" id="sun"></span></div>
+          <div class="dial middle" id="dial"></div>
         </div>
         <div class="water">
-          <div class="dial"><span class="reflection" id="reflection"></span></div>
+          <div class="dial far"><span class="reflection" id="reflection"></span></div>
         </div>
-        <svg class="palm palm-left" viewBox="0 0 200 260"><use href="#palm"/></svg>
-        <svg class="palm palm-right" viewBox="0 0 200 260"><use href="#palm"/></svg>
+        <svg class="palm palm-left near" viewBox="0 0 200 260"><use href="#palm"/></svg>
+        <svg class="palm palm-right near" viewBox="0 0 200 260"><use href="#palm"/></svg>
       </div>
     </header>
 
     <main>
-      <section class="receiver" aria-labelledby="station-name">
+      <section class="receiver glass" aria-labelledby="station-name">
         <div class="on-air">
           <h2 class="station-name" id="station-name"></h2>
           <p class="station-genre" id="station-genre"></p>
@@ -49,13 +50,6 @@
           <p class="track-artist" id="track-artist"></p>
           <div class="progress" aria-hidden="true"><div class="progress-bar" id="progress"></div></div>
           <p class="remaining" id="remaining"></p>
-        </div>
-
-        <div class="deck">
-          <div class="screen">
-            <div id="player"></div>
-            <p class="screen-off">The radio is off. Pick a station or press Play.</p>
-          </div>
           <div class="controls">
             <div class="transport">
               <button class="transport-button" id="back" type="button">
@@ -80,10 +74,15 @@
           </div>
           <p class="message" id="message" role="alert"></p>
         </div>
+
+        <div class="screen">
+          <div id="player"></div>
+          <p class="screen-off">The radio is off. Pick a station or press Play.</p>
+        </div>
       </section>
 
-      <fieldset class="stations">
-        <legend>Stations</legend>
+      <fieldset class="stations glass">
+        <legend class="visually-hidden">Stations</legend>
         <div class="presets" id="presets"></div>
       </fieldset>
     </main>

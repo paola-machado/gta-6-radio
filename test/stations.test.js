@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { defaultStationId, stations } from '../public/stations.js';
 
-const panelColor = '#3f284b';
+const glassOverSun = '#594c46';
 
 const luminance = (hex) => {
   const [r, g, b] = hex.match(/[0-9a-f]{2}/gi)
@@ -46,7 +46,7 @@ for (const station of stations) {
     });
   });
 
-  test(`${station.name} has a color that is readable on its panel`, () => {
-    assert.ok((luminance(station.color) + 0.05) / (luminance(panelColor) + 0.05) >= 4.5);
+  test(`${station.name} has a color that large text is readable in, even with the sun behind the glass`, () => {
+    assert.ok((luminance(station.color) + 0.05) / (luminance(glassOverSun) + 0.05) >= 3);
   });
 }
