@@ -76,10 +76,31 @@
         </div>
       </section>
 
-      <fieldset class="stations">
-        <legend>Radio stations</legend>
-        <div class="presets" id="presets"></div>
-      </fieldset>
+      <div class="menu">
+        <button class="live-button menu-button" id="menu-button" type="button">Show statistics</button>
+        <fieldset class="stations" id="stations">
+          <legend>Radio stations</legend>
+          <div class="presets" id="presets"></div>
+        </fieldset>
+        <section class="statistics" id="statistics" aria-labelledby="statistics-title" hidden>
+          <h2 class="statistics-title" id="statistics-title">Your statistics</h2>
+          <p class="statistics-summary" id="statistics-summary"></p>
+          <div class="rankings" id="rankings" hidden>
+            <div class="ranking">
+              <h3 class="ranking-title">Songs</h3>
+              <ol class="ranking-list" id="top-songs" role="list"></ol>
+            </div>
+            <div class="ranking">
+              <h3 class="ranking-title">Stations</h3>
+              <ol class="ranking-list" id="top-stations" role="list"></ol>
+            </div>
+            <div class="ranking">
+              <h3 class="ranking-title">Artists</h3>
+              <ol class="ranking-list" id="top-artists" role="list"></ol>
+            </div>
+          </div>
+        </section>
+      </div>
     </main>
 
     <p class="visually-hidden" id="announcement" role="status"></p>

@@ -29,6 +29,14 @@ npm test
 - Back and Next move between stations and wrap around the dial. Pause stops the sound, and Play returns to whatever is on at that moment.
 - The last station, the volume and the choice between song and video are saved in the browser.
 
+## Listening statistics
+
+**Show statistics** swaps the station list for your five most listened songs, stations and artists, and your total listening time.
+
+- Only time when the player is really playing counts. The order follows that time, so a long song can pass a short one that played more often.
+- A song and its video count as one song, also when more than one station plays it. The talk stations count as stations only.
+- The statistics stay in this browser, under `gta-6-radio-statistics` in its local storage, and are never sent anywhere. Another browser or port starts its own. Clearing the site data in the browser erases them.
+
 ## Add songs to a YouTube playlist
 
 **Add to playlist** saves the current song to your own YouTube playlist. The radio works without it. Everyone who runs the radio sets this up once, with their own Google client ID and playlist:

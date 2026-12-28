@@ -3,6 +3,7 @@ import { createPlaylistButton } from './playlist-button.js';
 import { getBroadcast, getDelay } from './schedule.js';
 import { loadSettings, saveSettings } from './settings.js';
 import { defaultStationId, stations } from './stations.js';
+import { createStatisticsPanel } from './statistics-panel.js';
 import { getNeighbor } from './tuning.js';
 import { alignDelay, getStationVersion, isAligned } from './versions.js';
 
@@ -136,6 +137,21 @@ const playlistButton = createPlaylistButton({
   announce: (text) => setText($('announcement'), text),
   showMessage,
 });
+
+const statisticsPanel = createStatisticsPanel({
+  stations,
+  button: $('menu-button'),
+  stationList: $('stations'),
+  panel: $('statistics'),
+  summary: $('statistics-summary'),
+  rankings: $('rankings'),
+  lists: { songs: $('top-songs'), stations: $('top-stations'), artists: $('top-artists') },
+});
+
+function getListening() {
+  if (!isPlaying || !player?.isPlaying()) return undefined;
+  return { station, track: getCurrentBroadcast().current };
+}
 
 function setPlaying(value) {
   isPlaying = value;
@@ -309,5 +325,6 @@ $('palms').decode().catch(() => $('scene').classList.add('is-drawn'));
 
 setInterval(() => {
   render();
+  statisticsPanel.record(getListening());
   keepLive();
 }, 1000);

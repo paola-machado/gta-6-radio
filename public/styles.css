@@ -40,6 +40,7 @@ body {
 
 h1,
 h2,
+h3,
 p {
   margin: 0;
 }
@@ -51,6 +52,8 @@ p {
 
 h1,
 legend,
+.statistics-title,
+.ranking-title,
 .station-name,
 .transport-button,
 .live-button {
@@ -148,7 +151,20 @@ main {
   border: 0;
 }
 
-legend {
+.menu {
+  position: relative;
+  min-width: 0;
+}
+
+.menu-button {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0.25rem;
+}
+
+legend,
+.statistics-title {
   padding: 0 0 0.375rem;
   font-size: 1.5rem;
   line-height: 1.1;
@@ -225,6 +241,79 @@ legend {
 
 .preset:has(:checked) .preset-track {
   color: inherit;
+}
+
+.statistics:not([hidden]) {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+}
+
+.statistics-summary {
+  color: var(--text-soft);
+}
+
+.rankings:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem 2rem;
+  margin-top: 0.5rem;
+}
+
+.ranking {
+  display: grid;
+  grid-template: auto 1fr / minmax(0, 1fr);
+  min-width: 0;
+}
+
+.ranking-title {
+  font-size: 1.125rem;
+  line-height: 1.2;
+}
+
+.ranking-list {
+  display: grid;
+  grid-template: repeat(5, minmax(0, 1fr)) / minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  counter-reset: place;
+  list-style: none;
+}
+
+.ranking-item {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  min-height: 1.5rem;
+  border-bottom: 1px solid;
+  border-image: linear-gradient(90deg, var(--line) 60%, transparent) 1;
+  line-height: 1.2;
+  counter-increment: place;
+}
+
+.ranking-item::before {
+  min-width: 1ch;
+  content: counter(place);
+  font-variant-numeric: tabular-nums;
+}
+
+.ranking-name {
+  flex: 1;
+  overflow: hidden;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ranking-artist {
+  color: var(--text-soft);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.ranking-time {
+  flex: none;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .receiver {
@@ -524,7 +613,31 @@ input[type='range']::-moz-range-thumb {
   }
 }
 
+@media (width >= 60rem) {
+  .statistics {
+    min-height: calc(var(--row) * var(--rows) + 2.0625rem);
+  }
+}
+
 @media (width < 60rem) {
+  .rankings:not([hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ranking-list {
+    grid-template-rows: none;
+    grid-auto-rows: auto;
+  }
+
+  .ranking-item {
+    min-height: 2.5rem;
+    padding: 0.25rem 0;
+  }
+
+  .ranking-name {
+    white-space: normal;
+  }
+
   .receiver {
     grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
