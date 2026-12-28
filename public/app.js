@@ -1,5 +1,4 @@
 import { createPlayer } from './player.js';
-import { getView } from './parallax.js';
 import { createPlaylistButton } from './playlist-button.js';
 import { getBroadcast, getDelay } from './schedule.js';
 import { loadSettings, saveSettings } from './settings.js';
@@ -27,8 +26,6 @@ let delay = 0;
 let scrubbedStart;
 let tuneTimer;
 let shownTrack;
-let pointer;
-let viewFrame;
 
 const describeTrack = (track) =>
   track.artist ? `${track.title} by ${track.artist}` : track.title;
@@ -49,17 +46,6 @@ function createElement(tag, className, text = '') {
   element.className = className;
   element.textContent = text;
   return element;
-}
-
-const getDialShare = (channel) => (channel - 0.5) / stations.length;
-
-function renderView() {
-  viewFrame = undefined;
-  const size = { width: innerWidth, height: innerHeight };
-  const center = { x: size.width / 2, y: size.height / 2 };
-  const view = getView(pointer ?? center, size, getDialShare(station.channel));
-  $('scene').style.setProperty('--view-x', view.x);
-  $('scene').style.setProperty('--view-y', view.y);
 }
 
 function renderFill(range) {
@@ -111,7 +97,6 @@ function render() {
   if (trackKey !== shownTrack) {
     shownTrack = trackKey;
     document.documentElement.style.setProperty('--station', station.color);
-    renderView();
     setText($('station-genre'), `${station.genre}, channel ${station.channel}`);
     setText($('station-name'), station.name);
     $('position').max = current.duration;
@@ -288,12 +273,6 @@ for (const type of ['change', 'pointerup', 'pointercancel', 'blur']) {
 }
 $('live').addEventListener('click', goLive);
 $('volume').addEventListener('input', ({ target }) => changeVolume(target.valueAsNumber));
-
-document.addEventListener('pointermove', ({ pointerType, clientX, clientY }) => {
-  if (pointerType !== 'mouse') return;
-  pointer = { x: clientX, y: clientY };
-  viewFrame ??= requestAnimationFrame(renderView);
-});
 
 setInterval(() => {
   render();

@@ -61,8 +61,6 @@ legend,
 }
 
 .scene {
-  --view-x: 0;
-  --view-y: 0;
   position: fixed;
   z-index: -1;
   inset: 0;
@@ -70,27 +68,9 @@ legend,
   background: linear-gradient(20deg, var(--dusk) 15%, var(--violet) 60%, var(--rose) 100%);
 }
 
-.far,
-.middle,
-.near {
-  transition: translate 500ms ease-out;
-}
-
-.far {
-  translate: calc(var(--view-x) * -10px) calc(var(--view-y) * -6px);
-}
-
-.middle {
-  translate: calc(var(--view-x) * -18px) calc(var(--view-y) * -4px);
-}
-
-.near {
-  translate: calc(var(--view-x) * -44px) calc(var(--view-y) * -10px);
-}
-
 .glow {
   position: absolute;
-  inset: -4rem;
+  inset: 0;
   background: radial-gradient(90% 100% at 100% 0%, var(--station), transparent 75%);
   opacity: 0.24;
 }
@@ -482,13 +462,6 @@ input[type='range']::-moz-range-thumb {
 
 @media (prefers-reduced-motion: reduce) {
   :root {
-    transition: none;
-  }
-
-  .far,
-  .middle,
-  .near {
-    translate: none;
     transition: none;
   }
 }
