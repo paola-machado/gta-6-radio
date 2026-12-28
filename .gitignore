@@ -2,5 +2,3 @@ node_modules/
 *.log
 .DS_Store
 public/playlist-config.json
-public/logo.png
-public/logo-icon.png
