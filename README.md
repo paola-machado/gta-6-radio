@@ -28,10 +28,17 @@ npm test
 
 ## Add songs to a YouTube playlist
 
-**Add to playlist** saves the current song to one YouTube playlist. Fill in `public/playlist-config.js` first:
+**Add to playlist** saves the current song to your own YouTube playlist. The radio works without it. Everyone who runs the radio sets this up once, with their own Google client ID and playlist:
 
-- `clientId`: a Google client ID of the type "Web application", from a project with the YouTube Data API turned on. Its authorized JavaScript origins must be `http://localhost` and `http://localhost:2026`. The client ID is public. The client secret is not needed, so never put it in this project.
-- `playlistId`: the part after `list=` in the playlist's link.
+1. Open [Google's Personal mode page](https://console.cloud.google.com/auth/overview/personal) with the Google account that owns the playlist. Only that account will be able to sign in.
+2. Create a project and choose **Web application**. Add `http://localhost` and `http://localhost:2026` as authorized JavaScript origins. If the page does not ask for them, add them later on the [Clients page](https://console.cloud.google.com/auth/clients).
+3. Turn on the [YouTube Data API v3](https://console.cloud.google.com/apis/library/youtube.googleapis.com) for the same project.
+4. Copy `public/playlist-config.example.json` to `public/playlist-config.json` and fill it in:
+   - `clientId`: the client ID, which ends in `.apps.googleusercontent.com`.
+   - `playlistId`: the part after `list=` in the playlist's link.
+5. Reload the page.
+
+Git ignores `public/playlist-config.json`, so your values stay on your computer. The client secret is not needed, so never put it in this project.
 
 Good to know:
 

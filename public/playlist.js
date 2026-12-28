@@ -1,7 +1,8 @@
 const apiUrl = 'https://youtube.googleapis.com/youtube/v3/playlistItems';
 
 const explanations = {
-  notSetUp: 'The Google client ID or the playlist is missing from public/playlist-config.js.',
+  notSetUp: 'This copy of the radio has no playlist yet. The README explains how to set one up.',
+  badSetup: 'The file public/playlist-config.json has a mistake in it. Compare it with the example file next to it.',
   signInUnreachable: 'Google sign-in could not be reached. Check your connection and try again.',
   signInExpired: 'Your sign-in ran out. Press the button again to sign in.',
   popup_failed_to_open: 'Your browser blocked the sign-in window. Allow pop-ups for this page and try again.',

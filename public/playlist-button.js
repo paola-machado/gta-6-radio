@@ -1,6 +1,6 @@
 import { forgetToken, getToken } from './google-sign-in.js';
-import { clientId, playlistId } from './playlist-config.js';
-import { addToPlaylist, createError, describeError } from './playlist.js';
+import { loadPlaylistConfig } from './playlist-config.js';
+import { addToPlaylist, describeError } from './playlist.js';
 
 const labels = { ready: 'Add to playlist', adding: 'Adding…', present: 'In playlist' };
 
@@ -20,7 +20,7 @@ export function createPlaylistButton({ button, label, getTrack, announce, showMe
     label.textContent = labels[state];
   }
 
-  async function send({ videoId, title }, token) {
+  async function send({ videoId, title }, playlistId, token) {
     addingId = videoId;
     render();
     try {
@@ -43,9 +43,9 @@ export function createPlaylistButton({ button, label, getTrack, announce, showMe
 
     showMessage();
     try {
-      if (!clientId || !playlistId) throw createError('notSetUp');
+      const { clientId, playlistId } = await loadPlaylistConfig();
       const token = await getToken(clientId);
-      if (!addingId) await send(track, token);
+      if (!addingId) await send(track, playlistId, token);
     } catch (error) {
       if (error.reason === 'signInExpired') forgetToken();
       showMessage(`"${track.title}" was not added. ${describeError(error)}`);
