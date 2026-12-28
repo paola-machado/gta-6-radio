@@ -12,3 +12,7 @@ export function getBroadcast({ tracks }, now) {
 
   return { current, startsAt, elapsed, remaining: current.duration - elapsed };
 }
+
+export function getDelay(now, startsAt, position) {
+  return now - (startsAt + position * 1000);
+}

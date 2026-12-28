@@ -22,6 +22,7 @@ npm test
 - The player comes from `www.youtube.com`, so it can use the YouTube account signed in to the same browser. If the browser blocks third-party cookies, YouTube treats you as signed out and may show ads.
 - `public/schedule.js` works out what is on from the computer's clock and the length of each song. Nothing is stored or synchronized.
 - `public/app.js` checks the player against that schedule every second, starts the next song when its time comes, and moves the player back to the live position when it is more than 5 seconds away.
+- Moving the song position shifts the clock of the tuned station, so it carries on from there. **Back to live** or another station removes the shift.
 - Back and Next move between stations and wrap around the dial. Pause stops the sound, and Play returns to whatever is on at that moment.
 - The last station and the volume are saved in the browser.
 

@@ -48,8 +48,11 @@
           <p class="station-genre" id="station-genre"></p>
           <p class="track-title" id="track-title"></p>
           <p class="track-artist" id="track-artist"></p>
-          <div class="progress" aria-hidden="true"><div class="progress-bar" id="progress"></div></div>
-          <p class="remaining" id="remaining"></p>
+          <div class="progress">
+            <input id="position" type="range" min="0" step="1" aria-label="Song position">
+            <p class="remaining" id="remaining"></p>
+            <button class="live-button" id="live" type="button" hidden>Back to live</button>
+          </div>
           <div class="controls">
             <div class="transport">
               <button class="transport-button" id="back" type="button">

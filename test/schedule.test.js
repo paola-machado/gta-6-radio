@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { getBroadcast } from '../public/schedule.js';
+import { getBroadcast, getDelay } from '../public/schedule.js';
 
 const station = {
   tracks: [
@@ -39,4 +39,18 @@ test('gives a station with a single recording a new start time on every loop', (
   const talk = { tracks: [{ duration: 300, title: 'Show', artist: null }] };
   assert.equal(getBroadcast(talk, 299_000).startsAt, 0);
   assert.equal(getBroadcast(talk, 301_000).startsAt, 300_000);
+});
+
+test('puts a song at the chosen position and carries on from there', () => {
+  const now = 170_000;
+  const { startsAt } = getBroadcast(station, now);
+  const delay = getDelay(now, startsAt, 0);
+  assert.equal(getBroadcast(station, now - delay).current.title, 'Second');
+  assert.equal(getBroadcast(station, now - delay).elapsed, 0);
+  assert.equal(getBroadcast(station, now + 150_000 - delay).current.title, 'Third');
+});
+
+test('can move ahead of the live position too', () => {
+  const delay = getDelay(120_000, 100_000, 90);
+  assert.equal(getBroadcast(station, 120_000 - delay).elapsed, 90);
 });

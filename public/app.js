@@ -1,6 +1,6 @@
 import { createPlayer } from './player.js';
 import { getView } from './parallax.js';
-import { getBroadcast } from './schedule.js';
+import { getBroadcast, getDelay } from './schedule.js';
 import { loadSettings, saveSettings } from './settings.js';
 import { defaultStationId, stations } from './stations.js';
 import { getNeighbor } from './tuning.js';
@@ -22,6 +22,8 @@ let playerPromise;
 let player;
 let lastSync = 0;
 let loadedStart;
+let delay = 0;
+let scrubbedStart;
 let tuneTimer;
 let shownTrack;
 let pointer;
@@ -34,6 +36,8 @@ function formatDuration(seconds) {
   const whole = Math.ceil(seconds);
   return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, '0')}`;
 }
+
+const getStationTime = () => Date.now() - delay;
 
 function setText(element, text) {
   if (element.textContent !== text) element.textContent = text;
@@ -95,9 +99,17 @@ function buildPresets() {
   }
 }
 
+function renderPosition(position, duration) {
+  $('position').setAttribute(
+    'aria-valuetext',
+    `${formatDuration(position)} of ${formatDuration(duration)}`,
+  );
+  setText($('remaining'), `${formatDuration(duration - position)} left`);
+}
+
 function render() {
-  const now = Date.now();
-  const { current, startsAt, elapsed, remaining } = getBroadcast(station, now);
+  if (scrubbedStart !== undefined) return;
+  const { current, startsAt, elapsed } = getBroadcast(station, getStationTime());
   const trackKey = `${station.id}-${startsAt}`;
 
   if (trackKey !== shownTrack) {
@@ -111,17 +123,19 @@ function render() {
     renderView();
     setText($('station-genre'), `${station.genre}, channel ${station.channel}`);
     setText($('station-name'), station.name);
+    $('position').max = current.duration;
     setText($('track-title'), current.title);
     setText($('track-artist'), current.artist ?? '');
     setText($('announcement'), `${station.name}. ${describeTrack(current)}.`);
     document.title = `${current.title}, ${station.name}`;
   }
 
-  $('progress').style.transform = `scaleX(${elapsed / (elapsed + remaining)})`;
-  setText($('remaining'), `${formatDuration(remaining)} left`);
+  $('position').value = elapsed;
+  renderPosition(elapsed, current.duration);
+  $('live').hidden = delay === 0;
 
   for (const preset of stations) {
-    setText($(`on-air-${preset.id}`), getBroadcast(preset, now).current.title);
+    setText($(`on-air-${preset.id}`), getBroadcast(preset, preset === station ? getStationTime() : Date.now()).current.title);
   }
 }
 
@@ -140,15 +154,15 @@ function playLive() {
   clearTimeout(tuneTimer);
   showMessage();
   lastSync = Date.now();
-  const { current, startsAt, elapsed } = getBroadcast(station, lastSync);
+  const { current, startsAt, elapsed } = getBroadcast(station, getStationTime());
   loadedStart = startsAt;
   player.play(current.videoId, elapsed > maxDrift ? elapsed : 0);
 }
 
 function keepLive() {
-  if (!isPlaying || !player) return;
+  if (!isPlaying || !player || scrubbedStart !== undefined) return;
   const now = Date.now();
-  const { startsAt, elapsed } = getBroadcast(station, now);
+  const { startsAt, elapsed } = getBroadcast(station, getStationTime());
   if (startsAt !== loadedStart) {
     playLive();
     return;
@@ -161,7 +175,7 @@ function keepLive() {
 }
 
 function handleError(code) {
-  const { current } = getBroadcast(station, Date.now());
+  const { current } = getBroadcast(station, getStationTime());
   if (unavailableCodes.includes(code) && station.tracks.length > 1) {
     showMessage(`YouTube does not allow "${current.title}" here. The next song starts when its time is up.`);
     return;
@@ -205,6 +219,8 @@ function pause() {
 
 function selectStation(id) {
   if (isPlaying && id === station.id) return;
+  scrubbedStart = undefined;
+  if (id !== station.id) delay = 0;
   station = stations.find((candidate) => candidate.id === id);
   document.querySelector(`.preset-input[value="${id}"]`).checked = true;
   lastSync = Date.now();
@@ -214,6 +230,36 @@ function selectStation(id) {
   clearTimeout(tuneTimer);
   if (isPlaying) tuneTimer = setTimeout(playLive, tuneDelay);
   else play();
+}
+
+function moveTo(newDelay) {
+  delay = newDelay;
+  render();
+  if (!isPlaying || !player) return;
+  const { startsAt, elapsed } = getBroadcast(station, getStationTime());
+  if (startsAt === loadedStart) {
+    lastSync = Date.now();
+    player.seek(elapsed);
+  } else {
+    playLive();
+  }
+}
+
+function scrub() {
+  scrubbedStart ??= getBroadcast(station, getStationTime()).startsAt;
+  renderPosition($('position').valueAsNumber, Number($('position').max));
+}
+
+function finishScrub() {
+  if (scrubbedStart === undefined) return;
+  const newDelay = getDelay(Date.now(), scrubbedStart, $('position').valueAsNumber);
+  scrubbedStart = undefined;
+  moveTo(newDelay);
+}
+
+function goLive() {
+  $('position').focus();
+  moveTo(0);
 }
 
 function changeVolume(value) {
@@ -235,6 +281,11 @@ $('next').addEventListener('click', () => selectStation(getNeighbor(stations, st
 $('presets').addEventListener('click', ({ target }) => {
   if (target.matches('input')) selectStation(target.value);
 });
+$('position').addEventListener('input', scrub);
+for (const type of ['change', 'pointerup', 'pointercancel', 'blur']) {
+  $('position').addEventListener(type, finishScrub);
+}
+$('live').addEventListener('click', goLive);
 $('volume').addEventListener('input', ({ target }) => changeVolume(target.valueAsNumber));
 
 document.addEventListener('pointermove', ({ pointerType, clientX, clientY }) => {

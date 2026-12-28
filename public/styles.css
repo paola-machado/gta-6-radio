@@ -9,7 +9,6 @@
   --night: #2f1f3a;
   --deep: #24132c;
   --glass: rgb(36 19 44 / 0.76);
-  --track: #573765;
   --text: #fee8ea;
   --text-soft: #edb9d0;
   --sun: #ffff99;
@@ -260,23 +259,44 @@ main {
 }
 
 .progress {
-  height: 6px;
-  margin-top: 0.5rem;
-  overflow: hidden;
-  border-radius: 3px;
-  background: var(--track);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  align-items: center;
+  margin-top: 0.25rem;
 }
 
-.progress-bar {
-  height: 100%;
-  background: var(--station);
-  transform-origin: left;
+.progress input {
+  flex: 1 1 8rem;
+  min-width: 0;
+  height: 1.75rem;
+  margin: 0;
+  accent-color: var(--station);
+  cursor: pointer;
 }
 
 .remaining {
-  margin-top: 0.125rem;
+  min-width: 4.5rem;
   font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.live-button {
+  min-height: 1.75rem;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: 1rem;
+  color: var(--deep);
+  background: var(--sun);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.live-button:hover {
+  background: #fff;
 }
 
 .screen {
@@ -631,14 +651,5 @@ main {
   .preset:has(:checked) {
     outline: 3px solid Highlight;
     outline-offset: -3px;
-  }
-
-  .progress {
-    border: 1px solid CanvasText;
-  }
-
-  .progress-bar {
-    background: CanvasText;
-    forced-color-adjust: none;
   }
 }
