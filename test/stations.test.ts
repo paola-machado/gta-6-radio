@@ -1,18 +1,18 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { defaultStationId, stations } from '../public/stations.js';
+import { defaultStationId, stations } from '../public/stations.ts';
 
 const selectedText = '#2a1735';
 const sliderTrack = '#33203f';
 
-const luminance = (hex) => {
-  const [r, g, b] = hex.match(/[0-9a-f]{2}/gi)
+const luminance = (hex: string) => {
+  const [r, g, b] = (hex.match(/[0-9a-f]{2}/gi) ?? [])
     .map((pair) => parseInt(pair, 16) / 255)
     .map((value) => (value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4));
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 };
 
-const getContrast = (first, second) => {
+const getContrast = (first: string, second: string) => {
   const [darker, lighter] = [luminance(first), luminance(second)].sort((a, b) => a - b);
   return (lighter + 0.05) / (darker + 0.05);
 };
@@ -45,7 +45,8 @@ for (const station of stations) {
   });
 
   test(`${station.name} has playable videos that differ from their songs`, () => {
-    for (const { videoId, title, video } of station.tracks.filter((track) => track.video)) {
+    for (const { videoId, title, video } of station.tracks) {
+      if (!video) continue;
       assert.match(video.videoId, /^[\w-]{11}$/, title);
       assert.notEqual(video.videoId, videoId, title);
       assert.ok(Number.isInteger(video.duration) && video.duration > 30, title);

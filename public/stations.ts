@@ -1,6 +1,26 @@
+export interface Recording {
+  videoId: string;
+  duration: number;
+}
+
+export interface Track extends Recording {
+  title: string;
+  artist: string;
+  video?: Recording;
+}
+
+export interface Station {
+  id: string;
+  name: string;
+  channel: number;
+  genre: string;
+  color: string;
+  tracks: Track[];
+}
+
 export const defaultStationId = 'flash-fm';
 
-export const stations = [
+export const stations: Station[] = [
   {
     id: 'worldwide-fm',
     name: 'Worldwide FM',

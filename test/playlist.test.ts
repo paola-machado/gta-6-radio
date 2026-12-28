@@ -1,20 +1,32 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { addToPlaylist, describeError } from '../public/playlist.js';
+import { addToPlaylist, describeError, type Send } from '../public/playlist.ts';
 
 const song = { token: 'test-token', playlistId: 'PL&1', videoIds: ['abc'] };
 
-function createApi(...answers) {
-  const calls = [];
-  const send = async (url, options) => {
-    calls.push({ url: new URL(url), ...options });
-    const { status = 200, body } = answers.shift();
+interface Answer {
+  status?: number;
+  body: object;
+}
+
+interface Call {
+  url: URL;
+  method?: string;
+  headers: Headers;
+  body: string;
+}
+
+function createApi(...answers: Answer[]) {
+  const calls: Call[] = [];
+  const send: Send = async (url, { method, headers, body: sent } = {}) => {
+    calls.push({ url: new URL(url), method, headers: new Headers(headers), body: String(sent) });
+    const { status = 200, body } = answers.shift() ?? assert.fail(`Unexpected call to ${url}`);
     return new Response(JSON.stringify(body), { status });
   };
   return { calls, send };
 }
 
-const refuse = (status, reason) => ({ status, body: { error: { errors: [{ reason }] } } });
+const refuse = (status: number, reason: string): Answer => ({ status, body: { error: { errors: [{ reason }] } } });
 
 test('adds a song that is not in the playlist', async () => {
   const { calls, send } = createApi({ body: { items: [] } }, { body: { id: 'item' } });
@@ -30,7 +42,7 @@ test('adds a song that is not in the playlist', async () => {
     snippet: { playlistId: 'PL&1', resourceId: { kind: 'youtube#video', videoId: 'abc' } },
   });
   for (const { url, headers } of calls) {
-    assert.equal(headers.Authorization, 'Bearer test-token');
+    assert.equal(headers.get('Authorization'), 'Bearer test-token');
     assert.doesNotMatch(url.href, /test-token/);
   }
 });

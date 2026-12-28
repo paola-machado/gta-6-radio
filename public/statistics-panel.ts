@@ -1,25 +1,46 @@
-import { addListening, formatListening, loadStatistics, saveStatistics, summarize } from './statistics.js';
+import type { Station } from './stations.ts';
+import {
+  addListening,
+  formatListening,
+  loadStatistics,
+  saveStatistics,
+  summarize,
+  type Listening,
+  type RankingEntry,
+  type Summary,
+} from './statistics.ts';
 
 const longestGap = 5000;
 const emptyText = 'Nothing here yet. Play a station and your favorites will show up.';
 const privacyText = 'Saved only in this browser.';
+const rankingNames = ['songs', 'stations', 'artists'] as const;
 
-function describeSummary({ since, total }) {
-  if (total === 0) return `${emptyText} ${privacyText}`;
+interface StatisticsPanelOptions {
+  stations: Station[];
+  button: HTMLElement;
+  stationList: HTMLElement;
+  panel: HTMLElement;
+  summary: HTMLElement;
+  rankings: HTMLElement;
+  lists: Record<(typeof rankingNames)[number], HTMLElement>;
+}
+
+function describeSummary({ since, total }: Summary) {
+  if (total === 0 || since === undefined) return `${emptyText} ${privacyText}`;
   const date = new Date(since).toLocaleDateString('en', { dateStyle: 'long' });
   return `Listening time: ${formatListening(total)} since ${date}. ${privacyText}`;
 }
 
-function createSpan(className, text) {
+function createSpan(className: string, text: string) {
   const span = document.createElement('span');
   span.className = className;
   span.textContent = text;
   return span;
 }
 
-const getText = ({ textContent }) => textContent;
+const getText = ({ textContent }: Element) => textContent;
 
-function createItem({ name, artist, time }) {
+function createItem({ name, artist, time }: RankingEntry) {
   const item = document.createElement('li');
   item.className = 'ranking-item';
   const heading = createSpan('ranking-name', name);
@@ -28,7 +49,15 @@ function createItem({ name, artist, time }) {
   return item;
 }
 
-export function createStatisticsPanel({ stations, button, stationList, panel, summary, rankings, lists }) {
+export function createStatisticsPanel({
+  stations,
+  button,
+  stationList,
+  panel,
+  summary,
+  rankings,
+  lists,
+}: StatisticsPanelOptions) {
   let lastRecord = Date.now();
 
   function render() {
@@ -37,14 +66,15 @@ export function createStatisticsPanel({ stations, button, stationList, panel, su
     const text = describeSummary(result);
     if (summary.textContent !== text) summary.textContent = text;
     rankings.hidden = result.total === 0;
-    for (const [name, list] of Object.entries(lists)) {
+    for (const name of rankingNames) {
+      const list = lists[name];
       const items = result[name].map(createItem);
       const isSame = items.map(getText).join() === [...list.children].map(getText).join();
       if (!isSame) list.replaceChildren(...items);
     }
   }
 
-  function record(listening) {
+  function record(listening: Listening | undefined) {
     const now = Date.now();
     const milliseconds = Math.min(now - lastRecord, longestGap);
     lastRecord = now;

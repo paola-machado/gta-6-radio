@@ -1,7 +1,17 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { addListening, formatListening, loadStatistics, saveStatistics, summarize } from '../public/statistics.js';
-import { getStationVersion } from '../public/versions.js';
+import type { Station } from '../public/stations.ts';
+import {
+  addListening,
+  formatListening,
+  loadStatistics,
+  saveStatistics,
+  summarize,
+  type RankingEntry,
+} from '../public/statistics.ts';
+import { getStationVersion } from '../public/versions.ts';
+
+type TestStation = Pick<Station, 'id' | 'name' | 'tracks'>;
 
 const minute = 60_000;
 const now = Date.parse('2026-12-28T12:00:00Z');
@@ -26,11 +36,11 @@ const pop = {
 const talk = { id: 'talk', name: 'Talk FM', tracks: [{ videoId: 'show', duration: 3600, title: 'Show', artist: 'Host' }] };
 const stations = [rock, pop, talk];
 
-function createStorage(value = null) {
-  return { localStorage: { getItem: () => value, setItem: (_, text) => (value = text) } };
+function createStorage(value: string | null = null) {
+  return { localStorage: { getItem: () => value, setItem: (_: string, text: string) => void (value = text) } };
 }
 
-function listen(...entries) {
+function listen(...entries: [TestStation, number, number][]) {
   return entries.reduce(
     (statistics, [station, index, minutes]) =>
       addListening(statistics, { station, track: station.tracks[index], milliseconds: minutes * minute, now }),
@@ -38,7 +48,7 @@ function listen(...entries) {
   );
 }
 
-const names = (ranking) => ranking.map(({ name }) => name);
+const names = (ranking: RankingEntry[]) => ranking.map(({ name }) => name);
 
 test('starts empty', () => {
   assert.deepEqual(summarize(loadStatistics(createStorage()), stations), {
@@ -86,7 +96,7 @@ test('counts a talk show for its station only', () => {
 
 test('shows only the first five', () => {
   const many = Array.from({ length: 6 }, (_, index) => ({ ...rock, id: `rock-${index}`, name: `Rock ${index}` }));
-  const summary = summarize(listen(...many.map((station, index) => [station, 0, index + 1])), many);
+  const summary = summarize(listen(...many.map((station, index): [TestStation, number, number] => [station, 0, index + 1])), many);
   assert.deepEqual(names(summary.stations), ['Rock 5', 'Rock 4', 'Rock 3', 'Rock 2', 'Rock 1']);
 });
 
@@ -109,7 +119,7 @@ for (const damaged of ['not json', 'null', '[]', '{"since":1}', '{"songs":null,"
 
 test('carries on when the browser does not allow saving', () => {
   const blocked = {
-    get localStorage() {
+    get localStorage(): Storage {
       throw new Error('blocked');
     },
   };

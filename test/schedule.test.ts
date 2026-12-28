@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { getBroadcast, getDelay } from '../public/schedule.js';
+import { getBroadcast, getDelay } from '../public/schedule.ts';
 
 const station = {
   tracks: [
@@ -9,7 +9,7 @@ const station = {
     { duration: 50, title: 'Third', artist: 'C' },
   ],
 };
-const at = (seconds) => getBroadcast(station, seconds * 1000);
+const at = (seconds: number) => getBroadcast(station, seconds * 1000);
 
 test('finds the song on air and how far into it the station is', () => {
   const broadcast = at(120);

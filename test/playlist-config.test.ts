@@ -2,10 +2,10 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { loadPlaylistConfig } from '../public/playlist-config.js';
+import { loadPlaylistConfig } from '../public/playlist-config.ts';
 
 const root = join(import.meta.dirname, '..');
-const answer = (body, status = 200) => async () => new Response(body, { status });
+const answer = (body: string, status = 200) => async () => new Response(body, { status });
 const filled = { clientId: 'id.apps.googleusercontent.com', playlistId: 'PL1' };
 
 test('reads the settings of this copy', async () => {

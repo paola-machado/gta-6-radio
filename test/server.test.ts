@@ -1,21 +1,32 @@
 import assert from 'node:assert/strict';
-import { request } from 'node:http';
+import { readdir } from 'node:fs/promises';
+import { request, type IncomingHttpHeaders, type Server } from 'node:http';
+import type { AddressInfo } from 'node:net';
+import { join } from 'node:path';
 import { after, before, test } from 'node:test';
-import { createRadioServer } from '../server.js';
+import { createRadioServer } from '../server.ts';
 
-let server;
-let port;
+interface Answer {
+  status: number | undefined;
+  headers: IncomingHttpHeaders;
+  body: string;
+}
+
+const publicFolder = join(import.meta.dirname, '../public');
+
+let server: Server;
+let port: number;
 
 before(async () => {
   server = createRadioServer();
-  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
-  ({ port } = server.address());
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  ({ port } = server.address() as AddressInfo);
 });
 
 after(() => server.close());
 
-const get = (path, method = 'GET') =>
-  new Promise((resolve, reject) => {
+const get = (path: string, method = 'GET') =>
+  new Promise<Answer>((resolve, reject) => {
     request({ host: '127.0.0.1', port, path, method }, (response) => {
       let body = '';
       response.on('data', (chunk) => (body += chunk));
@@ -28,18 +39,28 @@ const get = (path, method = 'GET') =>
 test('serves the page at the root', async () => {
   const response = await get('/');
   assert.equal(response.status, 200);
-  assert.match(response.headers['content-type'], /^text\/html/);
+  assert.match(response.headers['content-type'] ?? '', /^text\/html/);
   assert.match(response.body, /<!doctype html>/i);
 });
 
-test('serves scripts with a JavaScript content type', async () => {
-  const response = await get('/app.js');
+test('serves TypeScript as JavaScript that the browser can run', async () => {
+  const response = await get('/tuning.ts');
   assert.equal(response.status, 200);
-  assert.match(response.headers['content-type'], /^text\/javascript/);
+  assert.match(response.headers['content-type'] ?? '', /^text\/javascript/);
+  const script = await import(`data:text/javascript,${encodeURIComponent(response.body)}`);
+  assert.equal(script.getNeighbor([{ id: 'low' }, { id: 'high' }], 'low', 1).id, 'high');
+  assert.doesNotMatch(response.body, /: string/);
+});
+
+test('serves every script of the page', async () => {
+  const scripts = (await readdir(publicFolder)).filter((name) => name.endsWith('.ts'));
+  assert.ok(scripts.includes('app.ts'));
+  for (const name of scripts) assert.equal((await get(`/${name}`)).status, 200, name);
 });
 
 test('only allows YouTube and Google sign-in as outside sources', async () => {
-  const policy = (await get('/')).headers['content-security-policy'].split('; ');
+  const { headers } = await get('/');
+  const policy = String(headers['content-security-policy']).split('; ');
   assert.ok(policy.includes("default-src 'self'"));
   assert.ok(policy.includes("script-src 'self' https://www.youtube.com https://accounts.google.com/gsi/client"));
   assert.ok(policy.includes('frame-src https://www.youtube.com https://accounts.google.com/gsi/'));

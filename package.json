@@ -4,9 +4,9 @@
   "private": true,
   "description": "An in-game style radio: stations keep playing on a loop, whether or not you are listening.",
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": { "node": ">=22.18" },
   "scripts": {
-    "start": "node server.js",
-    "test": "node --test"
+    "start": "node --disable-warning=ExperimentalWarning server.ts",
+    "test": "node --disable-warning=ExperimentalWarning --test"
   }
 }

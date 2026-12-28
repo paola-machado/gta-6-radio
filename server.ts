@@ -1,13 +1,14 @@
 import { readdir, readFile } from 'node:fs/promises';
-import { createServer } from 'node:http';
+import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
+import { stripTypeScriptTypes } from 'node:module';
 import { extname, join } from 'node:path';
 
 const publicFolder = join(import.meta.dirname, 'public');
 
-const contentTypes = {
+const contentTypes: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
-  '.js': 'text/javascript; charset=utf-8',
+  '.ts': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
@@ -29,7 +30,7 @@ const securityHeaders = {
   'Cache-Control': 'no-cache',
 };
 
-function getFileName(url) {
+function getFileName(url: string) {
   try {
     return decodeURIComponent(url.split('?')[0]).slice(1) || 'index.html';
   } catch {
@@ -37,20 +38,25 @@ function getFileName(url) {
   }
 }
 
-async function handleRequest(request, response) {
+async function readPublicFile(fileName: string) {
+  const content = await readFile(join(publicFolder, fileName));
+  return extname(fileName) === '.ts' ? stripTypeScriptTypes(content.toString()) : content;
+}
+
+async function handleRequest(request: IncomingMessage, response: ServerResponse) {
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     response.writeHead(405, { ...securityHeaders, Allow: 'GET, HEAD' }).end();
     return;
   }
 
-  const fileName = getFileName(request.url);
+  const fileName = getFileName(request.url ?? '/');
   const publicFiles = await readdir(publicFolder);
-  if (!publicFiles.includes(fileName)) {
+  if (!fileName || !publicFiles.includes(fileName)) {
     response.writeHead(404, { ...securityHeaders, 'Content-Type': 'text/plain' }).end('Not found');
     return;
   }
 
-  const content = await readFile(join(publicFolder, fileName));
+  const content = await readPublicFile(fileName);
   response.writeHead(200, {
     ...securityHeaders,
     'Content-Type': contentTypes[extname(fileName)] ?? 'application/octet-stream',
@@ -71,7 +77,7 @@ export function createRadioServer() {
 if (import.meta.main) {
   const port = Number(process.env.PORT ?? 2026);
   const server = createRadioServer();
-  server.on('error', (error) => {
+  server.on('error', (error: NodeJS.ErrnoException) => {
     console.error(
       error.code === 'EADDRINUSE'
         ? `Port ${port} is already in use. Close the other program or set another PORT.`

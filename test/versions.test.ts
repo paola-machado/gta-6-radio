@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { getBroadcast } from '../public/schedule.js';
-import { alignDelay, getStationVersion, getVersionIds, isAligned } from '../public/versions.js';
+import { getBroadcast } from '../public/schedule.ts';
+import type { Track } from '../public/stations.ts';
+import { alignDelay, getStationVersion, getVersionIds, isAligned } from '../public/versions.ts';
 
-const station = {
+const station: { id: string; tracks: Track[] } = {
   id: 'test-fm',
   tracks: [
     { videoId: 'first-song', duration: 100, title: 'First', artist: 'A' },
@@ -14,7 +15,7 @@ const station = {
 const songs = getStationVersion(station, 'song');
 const videos = getStationVersion(station, 'video');
 
-function switchAt(seconds, from, to) {
+function switchAt(seconds: number, from: typeof songs, to: typeof songs) {
   const now = seconds * 1000;
   return getBroadcast(to, now - alignDelay(from, to, now, 0));
 }
