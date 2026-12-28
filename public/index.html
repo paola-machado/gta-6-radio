@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GTA 6 radio</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>GTA 6 radio</h1>
+      <div class="dial" id="dial" aria-hidden="true">
+        <span class="needle" id="needle"></span>
+      </div>
+    </header>
+
+    <main>
+      <section class="receiver" aria-labelledby="station-name">
+        <div class="on-air">
+          <p class="channel" id="channel"></p>
+          <h2 class="station-name" id="station-name"></h2>
+          <p class="track-title" id="track-title"></p>
+          <p class="track-artist" id="track-artist"></p>
+          <div class="progress" aria-hidden="true"><div class="progress-bar" id="progress"></div></div>
+          <p class="remaining" id="remaining"></p>
+        </div>
+
+        <div class="deck">
+          <div class="screen">
+            <div id="player"></div>
+            <p class="screen-off">The radio is off. Pick a station or press Play.</p>
+          </div>
+          <div class="controls">
+            <div class="transport">
+              <button class="transport-button" id="back" type="button">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4v16H4zM20 4v16L8 12z"/></svg>
+                <span>Back <span class="visually-hidden">one station</span></span>
+              </button>
+              <button class="transport-button transport-play" id="play" type="button">
+                <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18l15-9z"/></svg>
+                <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg>
+                <span id="play-label">Play</span>
+              </button>
+              <button class="transport-button" id="next" type="button">
+                <span>Next <span class="visually-hidden">station</span></span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4h4v16h-4zM4 4v16l12-8z"/></svg>
+              </button>
+            </div>
+            <label class="volume">
+              <span>Volume</span>
+              <input id="volume" type="range" min="0" max="100" step="5">
+              <output class="volume-value" id="volume-value" for="volume"></output>
+            </label>
+          </div>
+          <p class="message" id="message" role="alert"></p>
+        </div>
+      </section>
+
+      <fieldset class="stations">
+        <legend>Stations</legend>
+        <div class="presets" id="presets"></div>
+      </fieldset>
+
+      <section class="schedule" aria-labelledby="schedule-title">
+        <h2 id="schedule-title">On this station</h2>
+        <ol class="program" id="program"></ol>
+      </section>
+    </main>
+
+    <p class="visually-hidden" id="announcement" role="status"></p>
+    <noscript>GTA 6 radio needs JavaScript to run.</noscript>
+  </body>
+</html>

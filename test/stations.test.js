@@ -1,0 +1,50 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { defaultStationId, stations } from '../public/stations.js';
+
+const luminance = (hex) => {
+  const [r, g, b] = hex.match(/[0-9a-f]{2}/gi)
+    .map((pair) => parseInt(pair, 16) / 255)
+    .map((value) => (value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+
+test('has the 21 music stations, the two talk stations and The Sniper of La Perle', () => {
+  assert.equal(stations.length, 24);
+  assert.equal(stations.filter(({ tracks }) => tracks.length === 1).length, 2);
+});
+
+test('numbers the stations in order', () => {
+  assert.deepEqual(stations.map(({ channel }) => channel), stations.map((_, index) => index + 1));
+});
+
+test('has unique ids and colors', () => {
+  assert.equal(new Set(stations.map(({ id }) => id)).size, stations.length);
+  assert.equal(new Set(stations.map(({ color }) => color)).size, stations.length);
+});
+
+test('has a default station that exists', () => {
+  assert.ok(stations.some(({ id }) => id === defaultStationId));
+});
+
+for (const station of stations) {
+  test(`${station.name} has playable songs`, () => {
+    for (const { videoId, duration, title } of station.tracks) {
+      assert.match(videoId, /^[\w-]{11}$/, title);
+      assert.ok(Number.isInteger(duration) && duration > 30, title);
+      assert.ok(title);
+    }
+  });
+
+  test(`${station.name} never plays the same recording twice in a row`, () => {
+    const { tracks } = station;
+    if (tracks.length === 1) return;
+    tracks.forEach(({ videoId, title }, index) => {
+      assert.notEqual(videoId, tracks[(index + 1) % tracks.length].videoId, title);
+    });
+  });
+
+  test(`${station.name} has a color black text is readable on`, () => {
+    assert.ok((luminance(station.color) + 0.05) / 0.05 >= 7);
+  });
+}
