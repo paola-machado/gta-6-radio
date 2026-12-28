@@ -40,15 +40,17 @@ async function callApi({ token, query, body, send }) {
   throw createError(details?.error?.errors?.[0]?.reason ?? `status ${response.status}`);
 }
 
-export async function addToPlaylist({ token, playlistId, videoId, send = fetch }) {
-  const { items } = await callApi({ token, query: { part: 'id', playlistId, videoId }, send });
-  if (items?.length > 0) return 'present';
+export async function addToPlaylist({ token, playlistId, videoIds, send = fetch }) {
+  for (const videoId of videoIds) {
+    const { items } = await callApi({ token, query: { part: 'id', playlistId, videoId }, send });
+    if (items?.length > 0) return 'present';
+  }
 
   try {
     await callApi({
       token,
       query: { part: 'snippet' },
-      body: { snippet: { playlistId, resourceId: { kind: 'youtube#video', videoId } } },
+      body: { snippet: { playlistId, resourceId: { kind: 'youtube#video', videoId: videoIds[0] } } },
       send,
     });
     return 'added';

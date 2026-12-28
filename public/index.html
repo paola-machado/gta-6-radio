@@ -63,9 +63,16 @@
           <p class="message" id="message" role="alert"></p>
         </div>
 
-        <div class="screen">
-          <div id="player"></div>
-          <p class="screen-off">The radio is off. Pick a station or press Play.</p>
+        <div class="viewer">
+          <fieldset class="versions" id="versions" hidden>
+            <legend class="visually-hidden">Version of this song</legend>
+            <label class="version"><input type="radio" name="version" value="song"><span>Song</span></label>
+            <label class="version"><input type="radio" name="version" value="video"><span>Video</span></label>
+          </fieldset>
+          <div class="screen">
+            <div id="player"></div>
+            <p class="screen-off">The radio is off. Pick a station or press Play.</p>
+          </div>
         </div>
       </section>
 

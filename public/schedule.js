@@ -10,7 +10,7 @@ export function getBroadcast({ tracks }, now) {
   const current = tracks[index];
   const elapsed = (now - startsAt) / 1000;
 
-  return { current, startsAt, elapsed, remaining: current.duration - elapsed };
+  return { index, current, startsAt, elapsed, remaining: current.duration - elapsed };
 }
 
 export function getDelay(now, startsAt, position) {

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { addToPlaylist, describeError } from '../public/playlist.js';
 
-const song = { token: 'test-token', playlistId: 'PL&1', videoId: 'abc' };
+const song = { token: 'test-token', playlistId: 'PL&1', videoIds: ['abc'] };
 
 function createApi(...answers) {
   const calls = [];
@@ -39,6 +39,19 @@ test('does not add a song twice', async () => {
   const { calls, send } = createApi({ body: { items: [{ id: 'item' }] } });
   assert.equal(await addToPlaylist({ ...song, send }), 'present');
   assert.equal(calls.length, 1);
+});
+
+test('adds the playing version when neither version is in the playlist', async () => {
+  const { calls, send } = createApi({ body: { items: [] } }, { body: { items: [] } }, { body: { id: 'item' } });
+  assert.equal(await addToPlaylist({ ...song, videoIds: ['video', 'song'], send }), 'added');
+  assert.deepEqual(calls.slice(0, 2).map(({ url }) => url.searchParams.get('videoId')), ['video', 'song']);
+  assert.equal(JSON.parse(calls[2].body).snippet.resourceId.videoId, 'video');
+});
+
+test('does not add a song whose other version is in the playlist', async () => {
+  const { calls, send } = createApi({ body: { items: [] } }, { body: { items: [{ id: 'item' }] } });
+  assert.equal(await addToPlaylist({ ...song, videoIds: ['video', 'song'], send }), 'present');
+  assert.equal(calls.length, 2);
 });
 
 test('treats a duplicate reported by YouTube as present', async () => {

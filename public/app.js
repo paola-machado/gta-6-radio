@@ -4,6 +4,7 @@ import { getBroadcast, getDelay } from './schedule.js';
 import { loadSettings, saveSettings } from './settings.js';
 import { defaultStationId, stations } from './stations.js';
 import { getNeighbor } from './tuning.js';
+import { alignDelay, getStationVersion, isAligned } from './versions.js';
 
 const maxDrift = 5;
 const syncInterval = 15_000;
@@ -17,11 +18,13 @@ let station =
   stations.find(({ id }) => id === saved.stationId) ??
   stations.find(({ id }) => id === defaultStationId);
 let volume = Number.isFinite(saved.volume) ? Math.min(100, Math.max(0, saved.volume)) : 60;
+let version = saved.version === 'video' ? 'video' : 'song';
+let tuned;
 let isPlaying = false;
 let playerPromise;
 let player;
 let lastSync = 0;
-let loadedStart;
+let loadedAiring;
 let delay = 0;
 let scrubbedStart;
 let tuneTimer;
@@ -35,7 +38,10 @@ function formatDuration(seconds) {
   return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, '0')}`;
 }
 
-const getStationTime = () => Date.now() - delay;
+const getCurrentBroadcast = () => getBroadcast(tuned, Date.now() - delay);
+const getAiring = ({ startsAt, current }) => `${station.id}-${current.videoId}-${startsAt}`;
+const getLiveDelay = () => (version === 'song' ? 0 : alignDelay(station, tuned, Date.now(), 0));
+const save = () => saveSettings({ stationId: station.id, volume, version });
 
 function setText(element, text) {
   if (element.textContent !== text) element.textContent = text;
@@ -91,8 +97,9 @@ function renderPosition(position, duration) {
 
 function render() {
   if (scrubbedStart !== undefined) return;
-  const { current, startsAt, elapsed } = getBroadcast(station, getStationTime());
-  const trackKey = `${station.id}-${startsAt}`;
+  const broadcast = getCurrentBroadcast();
+  const { current, elapsed } = broadcast;
+  const trackKey = getAiring(broadcast);
 
   if (trackKey !== shownTrack) {
     shownTrack = trackKey;
@@ -103,16 +110,18 @@ function render() {
     setText($('track-title'), current.title);
     setText($('track-artist'), current.artist ?? '');
     setText($('announcement'), `${station.name}. ${describeTrack(current)}.`);
+    $('versions').hidden = !current.video;
     document.title = `${current.title}, ${station.name}`;
   }
 
   $('position').value = elapsed;
   renderPosition(elapsed, current.duration);
-  $('live').hidden = delay === 0;
+  $('live').hidden = isAligned(broadcast, getBroadcast(station, Date.now()));
   playlistButton.render();
 
   for (const preset of stations) {
-    setText($(`on-air-${preset.id}`), getBroadcast(preset, preset === station ? getStationTime() : Date.now()).current.title);
+    const onAir = preset === station ? broadcast : getBroadcast(preset, Date.now());
+    setText($(`on-air-${preset.id}`), onAir.current.title);
   }
 }
 
@@ -123,7 +132,7 @@ function showMessage(text = '') {
 const playlistButton = createPlaylistButton({
   button: $('playlist'),
   label: $('playlist-label'),
-  getTrack: () => getBroadcast(station, getStationTime()).current,
+  getTrack: () => getCurrentBroadcast().current,
   announce: (text) => setText($('announcement'), text),
   showMessage,
 });
@@ -139,16 +148,18 @@ function playLive() {
   clearTimeout(tuneTimer);
   showMessage();
   lastSync = Date.now();
-  const { current, startsAt, elapsed } = getBroadcast(station, getStationTime());
-  loadedStart = startsAt;
+  const broadcast = getCurrentBroadcast();
+  const { current, elapsed } = broadcast;
+  loadedAiring = getAiring(broadcast);
   player.play(current.videoId, elapsed > maxDrift ? elapsed : 0);
 }
 
 function keepLive() {
   if (!isPlaying || !player || scrubbedStart !== undefined) return;
   const now = Date.now();
-  const { startsAt, elapsed } = getBroadcast(station, getStationTime());
-  if (startsAt !== loadedStart) {
+  const broadcast = getCurrentBroadcast();
+  const { elapsed } = broadcast;
+  if (getAiring(broadcast) !== loadedAiring) {
     playLive();
     return;
   }
@@ -160,7 +171,7 @@ function keepLive() {
 }
 
 function handleError(code) {
-  const { current } = getBroadcast(station, getStationTime());
+  const { current } = getCurrentBroadcast();
   if (unavailableCodes.includes(code) && station.tracks.length > 1) {
     showMessage(`YouTube does not allow "${current.title}" here. The next song starts when its time is up.`);
     return;
@@ -202,16 +213,21 @@ function pause() {
   player?.stop();
 }
 
+function tune(id) {
+  station = stations.find((candidate) => candidate.id === id);
+  tuned = getStationVersion(station, version);
+  delay = getLiveDelay();
+}
+
 function selectStation(id) {
   if (isPlaying && id === station.id) return;
   scrubbedStart = undefined;
-  if (id !== station.id) delay = 0;
-  station = stations.find((candidate) => candidate.id === id);
+  if (id !== station.id) tune(id);
   document.querySelector(`.preset-input[value="${id}"]`).checked = true;
   lastSync = Date.now();
   showMessage();
   render();
-  saveSettings({ stationId: station.id, volume });
+  save();
   clearTimeout(tuneTimer);
   if (isPlaying) tuneTimer = setTimeout(playLive, tuneDelay);
   else play();
@@ -221,17 +237,17 @@ function moveTo(newDelay) {
   delay = newDelay;
   render();
   if (!isPlaying || !player) return;
-  const { startsAt, elapsed } = getBroadcast(station, getStationTime());
-  if (startsAt === loadedStart) {
+  const broadcast = getCurrentBroadcast();
+  if (getAiring(broadcast) === loadedAiring) {
     lastSync = Date.now();
-    player.seek(elapsed);
+    player.seek(broadcast.elapsed);
   } else {
     playLive();
   }
 }
 
 function scrub() {
-  scrubbedStart ??= getBroadcast(station, getStationTime()).startsAt;
+  scrubbedStart ??= getCurrentBroadcast().startsAt;
   renderPosition($('position').valueAsNumber, Number($('position').max));
 }
 
@@ -244,7 +260,19 @@ function finishScrub() {
 
 function goLive() {
   $('position').focus();
-  moveTo(0);
+  moveTo(getLiveDelay());
+}
+
+function changeVersion(value) {
+  if (value === version) return;
+  scrubbedStart = undefined;
+  version = value;
+  const previous = tuned;
+  tuned = getStationVersion(station, version);
+  delay = alignDelay(previous, tuned, Date.now(), delay);
+  save();
+  render();
+  playLive();
 }
 
 function changeVolume(value) {
@@ -252,10 +280,12 @@ function changeVolume(value) {
   setText($('volume-value'), `${volume}%`);
   renderFill($('volume'));
   player?.setVolume(volume);
-  saveSettings({ stationId: station.id, volume });
+  save();
 }
 
+tune(station.id);
 buildPresets();
+document.querySelector(`[name="version"][value="${version}"]`).checked = true;
 $('volume').value = volume;
 setText($('volume-value'), `${volume}%`);
 renderFill($('volume'));
@@ -267,6 +297,7 @@ $('next').addEventListener('click', () => selectStation(getNeighbor(stations, st
 $('presets').addEventListener('click', ({ target }) => {
   if (target.matches('input')) selectStation(target.value);
 });
+$('versions').addEventListener('change', ({ target }) => changeVersion(target.value));
 $('position').addEventListener('input', scrub);
 for (const type of ['change', 'pointerup', 'pointercancel', 'blur']) {
   $('position').addEventListener(type, finishScrub);

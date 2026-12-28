@@ -44,6 +44,14 @@ for (const station of stations) {
     }
   });
 
+  test(`${station.name} has playable videos that differ from their songs`, () => {
+    for (const { videoId, title, video } of station.tracks.filter((track) => track.video)) {
+      assert.match(video.videoId, /^[\w-]{11}$/, title);
+      assert.notEqual(video.videoId, videoId, title);
+      assert.ok(Number.isInteger(video.duration) && video.duration > 30, title);
+    }
+  });
+
   test(`${station.name} never plays the same recording twice in a row`, () => {
     const { tracks } = station;
     if (tracks.length === 1) return;
