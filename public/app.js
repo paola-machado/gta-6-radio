@@ -274,6 +274,8 @@ for (const type of ['change', 'pointerup', 'pointercancel', 'blur']) {
 $('live').addEventListener('click', goLive);
 $('volume').addEventListener('input', ({ target }) => changeVolume(target.valueAsNumber));
 
+$('palms').decode().catch(() => $('scene').classList.add('is-drawn'));
+
 setInterval(() => {
   render();
   keepLive();

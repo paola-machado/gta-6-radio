@@ -75,6 +75,26 @@ legend,
   opacity: 0.24;
 }
 
+.palms {
+  position: absolute;
+  bottom: 0;
+  height: 100%;
+  filter: brightness(0.6);
+}
+
+.palms-left {
+  left: 0;
+}
+
+.palms-right {
+  right: 0;
+}
+
+.scene:not(.is-drawn) .palm,
+.is-drawn .palms {
+  display: none;
+}
+
 .palm {
   position: absolute;
   aspect-ratio: 2 / 3;
