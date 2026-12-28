@@ -274,6 +274,11 @@ for (const type of ['change', 'pointerup', 'pointercancel', 'blur']) {
 $('live').addEventListener('click', goLive);
 $('volume').addEventListener('input', ({ target }) => changeVolume(target.valueAsNumber));
 
+$('logo').decode().then(
+  () => { $('icon').href = 'logo-icon.png'; },
+  () => $('logo').replaceWith($('logo').alt),
+);
+
 setInterval(() => {
   render();
   keepLive();
