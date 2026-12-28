@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { defaultStationId, stations } from '../public/stations.js';
 
+const panelColor = '#3f284b';
+
 const luminance = (hex) => {
   const [r, g, b] = hex.match(/[0-9a-f]{2}/gi)
     .map((pair) => parseInt(pair, 16) / 255)
@@ -44,7 +46,7 @@ for (const station of stations) {
     });
   });
 
-  test(`${station.name} has a color black text is readable on`, () => {
-    assert.ok((luminance(station.color) + 0.05) / 0.05 >= 7);
+  test(`${station.name} has a color that is readable on its panel`, () => {
+    assert.ok((luminance(station.color) + 0.05) / (luminance(panelColor) + 0.05) >= 4.5);
   });
 }

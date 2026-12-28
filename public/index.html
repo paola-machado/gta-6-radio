@@ -11,16 +11,40 @@
   <body>
     <header>
       <h1>GTA 6 radio</h1>
-      <div class="dial" id="dial" aria-hidden="true">
-        <span class="needle" id="needle"></span>
+      <div class="scene" aria-hidden="true">
+        <svg class="shapes">
+          <symbol id="frond" viewBox="0 0 100 60" overflow="visible">
+            <path d="M0 0C18-24 56-28 92 14L80 8l3 13L67 4l1 14L54-1l-2 14L41-5l-4 13L29-6l-6 10L16-5 4 6z"/>
+          </symbol>
+          <symbol id="palm" viewBox="0 0 200 260">
+            <path d="M97 78c10 58 6 120-14 182h22c14-62 14-124 1-184z"/>
+            <g transform="translate(100 78)">
+              <use href="#frond" width="100" height="60"/>
+              <use href="#frond" width="100" height="60" transform="rotate(38)"/>
+              <use href="#frond" width="100" height="60" transform="rotate(-38)"/>
+              <use href="#frond" width="100" height="60" transform="rotate(-72) scale(.85)"/>
+              <use href="#frond" width="100" height="60" transform="scale(-1 1)"/>
+              <use href="#frond" width="100" height="60" transform="scale(-1 1) rotate(38)"/>
+              <use href="#frond" width="100" height="60" transform="scale(-1 1) rotate(-34)"/>
+            </g>
+          </symbol>
+        </svg>
+        <div class="sky">
+          <div class="dial" id="dial"><span class="sun" id="sun"></span></div>
+        </div>
+        <div class="water">
+          <div class="dial"><span class="reflection" id="reflection"></span></div>
+        </div>
+        <svg class="palm palm-left" viewBox="0 0 200 260"><use href="#palm"/></svg>
+        <svg class="palm palm-right" viewBox="0 0 200 260"><use href="#palm"/></svg>
       </div>
     </header>
 
     <main>
       <section class="receiver" aria-labelledby="station-name">
         <div class="on-air">
-          <p class="channel" id="channel"></p>
           <h2 class="station-name" id="station-name"></h2>
+          <p class="station-genre" id="station-genre"></p>
           <p class="track-title" id="track-title"></p>
           <p class="track-artist" id="track-artist"></p>
           <div class="progress" aria-hidden="true"><div class="progress-bar" id="progress"></div></div>

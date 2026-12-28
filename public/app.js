@@ -51,17 +51,16 @@ function getDialPosition(channel) {
 function buildDial() {
   for (const { channel } of stations) {
     const marker = createElement('span', 'marker');
-    if (channel === 1 || channel % 4 === 0) {
-      marker.append(createElement('span', 'marker-label', channel));
-    }
+    marker.dataset.channel = channel;
     marker.style.left = getDialPosition(channel);
     $('dial').append(marker);
   }
 }
 
 function buildPresets() {
-  for (const { id, name, channel, genre } of stations) {
+  for (const { id, name, channel, genre, color } of stations) {
     const preset = createElement('label', 'preset');
+    preset.style.setProperty('--own-color', color);
     const input = createElement('input', 'preset-input');
     input.type = 'radio';
     input.name = 'station';
@@ -113,8 +112,12 @@ function render() {
   if (programKey !== shownProgram) {
     shownProgram = programKey;
     document.documentElement.style.setProperty('--station', station.color);
-    $('needle').style.left = getDialPosition(station.channel);
-    setText($('channel'), String(station.channel));
+    $('sun').style.left = getDialPosition(station.channel);
+    $('reflection').style.left = getDialPosition(station.channel);
+    for (const marker of $('dial').querySelectorAll('.marker')) {
+      marker.classList.toggle('is-tuned', marker.dataset.channel === String(station.channel));
+    }
+    setText($('station-genre'), `${station.genre}, channel ${station.channel}`);
     setText($('station-name'), station.name);
     setText($('track-title'), current.title);
     setText($('track-artist'), current.artist ?? '');

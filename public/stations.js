@@ -6,7 +6,7 @@ export const stations = [
     name: 'Worldwide FM',
     channel: 1,
     genre: 'Jazz, soul and global beats',
-    color: '#7fd8c4',
+    color: '#7fe0d0',
     tracks: [
       { videoId: 'qZbYdJlJ09U', duration: 355, title: "I'm a Sucker For Your Love", artist: 'Teena Marie' },
       { videoId: 'jwvheSc0wn4', duration: 160, title: 'Maktoub', artist: 'Alewya' },
@@ -55,7 +55,7 @@ export const stations = [
     name: 'AfroBank FM',
     channel: 2,
     genre: 'African music',
-    color: '#ffb52e',
+    color: '#ffb347',
     tracks: [
       { videoId: 'J7CHVcjwpAg', duration: 180, title: 'YAWA', artist: 'Fireboy DML' },
       { videoId: 'dxuLJr8wFuk', duration: 201, title: 'Burning Jungle', artist: 'Ofege' },
@@ -95,7 +95,7 @@ export const stations = [
     name: 'Back Country Radio',
     channel: 3,
     genre: 'Country',
-    color: '#d9a873',
+    color: '#f2b48a',
     tracks: [
       { videoId: 'axptqL52QEw', duration: 135, title: 'Louisiana Saturday Night', artist: 'Mel McDaniel' },
       { videoId: 'X3IxmN0CU80', duration: 240, title: 'Gold Dust Woman', artist: 'Waylon Jennings' },
@@ -128,7 +128,7 @@ export const stations = [
     name: 'The Chamber 106.6',
     channel: 4,
     genre: 'Metal',
-    color: '#c3c7cc',
+    color: '#c9c3dc',
     tracks: [
       { videoId: '7kmT5llotS8', duration: 224, title: 'Bonded by Blood', artist: 'Exodus' },
       { videoId: '0i6FynM2uWE', duration: 183, title: 'Payback', artist: 'Slayer' },
@@ -159,7 +159,7 @@ export const stations = [
     name: 'CircoLoco Records Radio',
     channel: 5,
     genre: 'Dance',
-    color: '#ff7d6b',
+    color: '#ff8a73',
     tracks: [
       { videoId: 'vze2-fRR91I', duration: 210, title: 'Bickering (Max Dean Remix)', artist: 'Black Lounge' },
       { videoId: 'iUXaw7cZ-lY', duration: 552, title: 'CLOWN', artist: 'The Ghostbusters' },
@@ -195,7 +195,7 @@ export const stations = [
     name: 'Cocoteo FM',
     channel: 6,
     genre: 'Reggaeton and Latin',
-    color: '#9be15d',
+    color: '#8fe3a1',
     tracks: [
       { videoId: 'wlNplxA_OgA', duration: 221, title: 'Nuestra Canción', artist: 'Elvis Crespo' },
       { videoId: 'y8trd3gjJt0', duration: 293, title: 'Pepas', artist: 'Farruko' },
@@ -234,7 +234,7 @@ export const stations = [
     name: 'Dirty South Classics',
     channel: 7,
     genre: 'Southern hip-hop',
-    color: '#ff9d4d',
+    color: '#ff9f5a',
     tracks: [
       { videoId: 'I0en70xqMdw', duration: 347, title: 'Rubber Band Man', artist: 'T.I.' },
       { videoId: 'SmwmZfMooSo', duration: 238, title: 'Skrilla', artist: 'Kodak Black' },
@@ -282,7 +282,7 @@ export const stations = [
     name: 'Emotion 98.3',
     channel: 8,
     genre: 'Soft rock',
-    color: '#ffb3c7',
+    color: '#ffb8cc',
     tracks: [
       { videoId: 'GlRQjzltaMQ', duration: 278, title: 'The Way It Is', artist: 'Bruce Hornsby And The Range' },
       { videoId: 'RXT5OvdtTT0', duration: 296, title: 'Kiss You All Over', artist: 'Exile' },
@@ -326,7 +326,7 @@ export const stations = [
     name: 'Flash FM',
     channel: 9,
     genre: 'Pop',
-    color: '#ff8fc7',
+    color: '#ff8fc0',
     tracks: [
       { videoId: 'YqeW9_5kURI', duration: 178, title: 'Lean On', artist: 'Major Lazer, DJ Snake, MØ' },
       { videoId: 'zjVSewbKllk', duration: 274, title: 'Jaded', artist: 'Disclosure' },
@@ -415,7 +415,7 @@ export const stations = [
     name: 'Gloriana Blues Radio',
     channel: 10,
     genre: 'Blues',
-    color: '#8fb8ff',
+    color: '#9db8ff',
     tracks: [
       { videoId: '-5x7NIqga8M', duration: 172, title: 'Baby Scratch My Back', artist: 'Slim Harpo' },
       { videoId: '1YF1qYXiN0s', duration: 155, title: 'Bring It On Home', artist: 'Sonny Boy Williamson II' },
@@ -447,7 +447,7 @@ export const stations = [
     name: 'Honey FM',
     channel: 11,
     genre: 'R&B and soul',
-    color: '#ffcf4a',
+    color: '#ffd166',
     tracks: [
       { videoId: '_gjTIvpR0zw', duration: 319, title: "Feenin'", artist: 'Jodeci' },
       { videoId: 'Ow8653IgT_Q', duration: 234, title: "Pullin' Me Back", artist: 'Chingy, Tyrese' },
@@ -508,7 +508,7 @@ export const stations = [
     name: 'Kaleidoscope FM',
     channel: 12,
     genre: 'International curiosities',
-    color: '#d9a0ff',
+    color: '#d5a8ff',
     tracks: [
       { videoId: 'XPBGdQsa6iQ', duration: 251, title: "T' Materiaal", artist: 'Don Melody Club' },
       { videoId: 'Po0lGJIGd80', duration: 481, title: 'Ies Manziel', artist: 'Wim Damri' },
@@ -535,7 +535,7 @@ export const stations = [
     name: 'Leonida Jazz Radio',
     channel: 13,
     genre: 'Jazz',
-    color: '#7cc7f2',
+    color: '#7fcdf5',
     tracks: [
       { videoId: 'rPlgLf2hkM0', duration: 275, title: 'Power', artist: 'Marcus Miller' },
       { videoId: '_nHiX9DdE3U', duration: 287, title: 'Always There', artist: 'Ronnie Laws' },
@@ -579,7 +579,7 @@ export const stations = [
     name: 'Radio La Ola',
     channel: 14,
     genre: 'Classic salsa and merengue',
-    color: '#4fdde0',
+    color: '#5fdde5',
     tracks: [
       { videoId: 'USvuMwakkbs', duration: 323, title: 'Soy Guajiro', artist: 'Willy Chirino' },
       { videoId: 'dQs4BIM3Vjk', duration: 268, title: "No Hay Cama Pa' Tanta Gente", artist: 'El Gran Combo de Puerto Rico' },
@@ -613,7 +613,7 @@ export const stations = [
     name: 'Radio On-U',
     channel: 15,
     genre: 'Reggae and dub',
-    color: '#6fdc8c',
+    color: '#74dca0',
     tracks: [
       { videoId: 'pq0DuWRYItA', duration: 177, title: 'Ragnampaiza Version', artist: 'The Revolutionaries' },
       { videoId: 'VegMWupUzCI', duration: 233, title: 'Silly Games', artist: 'Janet Kay' },
@@ -638,7 +638,7 @@ export const stations = [
     name: 'Stockyard FM',
     channel: 16,
     genre: 'Indie dance and electro',
-    color: '#d7f23c',
+    color: '#e8ee7a',
     tracks: [
       { videoId: 'gTR8tTbzjMc', duration: 228, title: 'Off The Grid', artist: '!!! ft. Meah Pace' },
       { videoId: 'uZa6PldDJBQ', duration: 234, title: 'Paradise', artist: 'ANOTR' },
@@ -684,7 +684,7 @@ export const stations = [
     name: 'Symphony FM',
     channel: 17,
     genre: 'Classical',
-    color: '#e6dcc3',
+    color: '#f3dccb',
     tracks: [
       { videoId: '0WH82p6UFQU', duration: 1412, title: 'Symphony No. 6 in A Minor "Tragic": I. Allegro energico, ma non troppo. Heftig, aber markig', artist: 'Gustav Mahler' },
       { videoId: 'hGtEp1dd4pg', duration: 572, title: 'Symphony No. 5 in E-Flat Major Op. 82: III. Allegro molto', artist: 'Jean Sibelius' },
@@ -709,7 +709,7 @@ export const stations = [
     name: 'The Wipe',
     channel: 18,
     genre: 'Talk radio',
-    color: '#a9e8ff',
+    color: '#a9dcf5',
     tracks: [
       { videoId: '2Gu9Vyj_IDQ', duration: 12019, title: 'Leonida talk radio', artist: 'Full broadcast with hosts, callers and ads' },
     ],
@@ -719,7 +719,7 @@ export const stations = [
     name: 'Vice City Rap Radio',
     channel: 19,
     genre: 'Hip-hop',
-    color: '#b9a4ff',
+    color: '#bca8ff',
     tracks: [
       { videoId: '4ddV7gcSt_Y', duration: 114, title: 'CASHOUT', artist: 'SoFaygo' },
       { videoId: 'Agp7tDPbk0o', duration: 149, title: 'Pound Town', artist: 'Sexyy Red, Tay Keith' },
@@ -827,7 +827,7 @@ export const stations = [
     name: 'Vice City FM',
     channel: 20,
     genre: '1980s pop',
-    color: '#ff9ae8',
+    color: '#ff9de0',
     tracks: [
       { videoId: 'LSGl3d4KOMk', duration: 245, title: 'If You Love Somebody Set Them Free', artist: 'Sting' },
       { videoId: 'm1jVrXo_r6Q', duration: 235, title: 'Infatuation', artist: 'Rod Stewart' },
@@ -907,7 +907,7 @@ export const stations = [
     name: 'V-Rock',
     channel: 21,
     genre: 'Rock',
-    color: '#ff8585',
+    color: '#ff8f8f',
     tracks: [
       { videoId: '5XcKBmdfpWs', duration: 272, title: 'Too Much Time On My Hands', artist: 'Styx' },
       { videoId: 'mvsthsbbLfM', duration: 290, title: 'Shooting Shark', artist: 'Blue Öyster Cult' },
@@ -986,7 +986,7 @@ export const stations = [
     name: 'WKTT',
     channel: 22,
     genre: 'Talk radio',
-    color: '#f2c9a1',
+    color: '#f5c99b',
     tracks: [
       { videoId: '7iG_YnqNwHI', duration: 6306, title: 'We Know the Truth', artist: 'Full broadcast with hosts, callers and ads' },
     ],
@@ -996,7 +996,7 @@ export const stations = [
     name: 'The Vault Radio',
     channel: 23,
     genre: 'House and techno',
-    color: '#b8f5b0',
+    color: '#a6f0cf',
     tracks: [
       { videoId: 'W-CXH92ve4U', duration: 499, title: 'XTC', artist: 'DJ Koze' },
       { videoId: 'rshz_TzspWE', duration: 323, title: "Don't Play Around", artist: 'KETTAMA & CHRIS STASSY' },
@@ -1029,7 +1029,7 @@ export const stations = [
     name: 'The Sniper of La Perle',
     channel: 24,
     genre: 'Haitian kompa and hip-hop',
-    color: '#f7ee6a',
+    color: '#ffee80',
     tracks: [
       { videoId: 'HeHId7_Ou_c', duration: 268, title: 'Fresh From Head To Toe', artist: 'Billy Blue' },
       { videoId: '7TyX3lVQbDs', duration: 338, title: 'Ou Pa Ka Fè Sa', artist: 'DJ Platinum D' },
