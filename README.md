@@ -41,6 +41,7 @@ Known gaps, checked on 2026-12-28:
 - Only an instrumental was found: "I'm A Monster" by ATL Jacob and "OFF MY CHEST" by Stevie J.
 - A different version plays: "FTH" instead of its PAWSA remix, and "Moral Tem Hora" without the Ray Mang edit.
 - Some songs that were never released play from fan uploads, which YouTube may remove.
-- The eight Liquid City songs of Honey FM and the in-game songs by Real Dimez and DWNPLY are not included.
+- "FTH" also plays on Vice City Rap Radio, where only GTABase lists it.
+- The eight Liquid City songs of Honey FM, the songs by DWNPLY and the other songs by Real Dimez are not included.
 
 To change a song, edit its line: YouTube video id, length in whole seconds, title and artist.
