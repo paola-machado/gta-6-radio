@@ -38,10 +38,19 @@ test('serves scripts with a JavaScript content type', async () => {
   assert.match(response.headers['content-type'], /^text\/javascript/);
 });
 
-test('only allows YouTube as an outside source', async () => {
-  const policy = (await get('/')).headers['content-security-policy'];
-  assert.match(policy, /default-src 'self'/);
-  assert.match(policy, /frame-src https:\/\/www\.youtube\.com/);
+test('only allows YouTube and Google sign-in as outside sources', async () => {
+  const policy = (await get('/')).headers['content-security-policy'].split('; ');
+  assert.ok(policy.includes("default-src 'self'"));
+  assert.ok(policy.includes("script-src 'self' https://www.youtube.com https://accounts.google.com/gsi/client"));
+  assert.ok(policy.includes('frame-src https://www.youtube.com https://accounts.google.com/gsi/'));
+  assert.ok(
+    policy.includes("connect-src 'self' https://accounts.google.com/gsi/ https://youtube.googleapis.com/youtube/v3/"),
+  );
+});
+
+test('lets the Google sign-in window answer the page', async () => {
+  const { headers } = await get('/');
+  assert.equal(headers['cross-origin-opener-policy'], 'same-origin-allow-popups');
 });
 
 test('answers 404 for unknown files and folders', async () => {

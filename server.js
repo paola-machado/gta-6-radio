@@ -14,12 +14,14 @@ const contentTypes = {
 const securityHeaders = {
   'Content-Security-Policy': [
     "default-src 'self'",
-    "script-src 'self' https://www.youtube.com",
-    'frame-src https://www.youtube.com',
+    "script-src 'self' https://www.youtube.com https://accounts.google.com/gsi/client",
+    'frame-src https://www.youtube.com https://accounts.google.com/gsi/',
+    "connect-src 'self' https://accounts.google.com/gsi/ https://youtube.googleapis.com/youtube/v3/",
     "object-src 'none'",
     "base-uri 'none'",
     "frame-ancestors 'none'",
   ].join('; '),
+  'Cross-Origin-Opener-Policy': 'same-origin-allow-popups',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
   'X-Content-Type-Options': 'nosniff',
   'Cache-Control': 'no-cache',

@@ -377,6 +377,10 @@ main {
   border-color: #fff;
 }
 
+.playlist-button {
+  min-width: 10.75rem;
+}
+
 .icon {
   flex: none;
   width: 1.125rem;
@@ -606,6 +610,10 @@ main {
 
   .transport-play {
     flex-grow: 1.5;
+  }
+
+  .playlist-button {
+    flex-basis: 100%;
   }
 }
 

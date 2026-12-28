@@ -1,5 +1,6 @@
 import { createPlayer } from './player.js';
 import { getView } from './parallax.js';
+import { createPlaylistButton } from './playlist-button.js';
 import { getBroadcast, getDelay } from './schedule.js';
 import { loadSettings, saveSettings } from './settings.js';
 import { defaultStationId, stations } from './stations.js';
@@ -133,6 +134,7 @@ function render() {
   $('position').value = elapsed;
   renderPosition(elapsed, current.duration);
   $('live').hidden = delay === 0;
+  playlistButton.render();
 
   for (const preset of stations) {
     setText($(`on-air-${preset.id}`), getBroadcast(preset, preset === station ? getStationTime() : Date.now()).current.title);
@@ -142,6 +144,14 @@ function render() {
 function showMessage(text = '') {
   setText($('message'), text);
 }
+
+const playlistButton = createPlaylistButton({
+  button: $('playlist'),
+  label: $('playlist-label'),
+  getTrack: () => getBroadcast(station, getStationTime()).current,
+  announce: (text) => setText($('announcement'), text),
+  showMessage,
+});
 
 function setPlaying(value) {
   isPlaying = value;

@@ -26,6 +26,19 @@ npm test
 - Back and Next move between stations and wrap around the dial. Pause stops the sound, and Play returns to whatever is on at that moment.
 - The last station and the volume are saved in the browser.
 
+## Add songs to a YouTube playlist
+
+**Add to playlist** saves the current song to one YouTube playlist. Fill in `public/playlist-config.js` first:
+
+- `clientId`: a Google client ID of the type "Web application", from a project with the YouTube Data API turned on. Its authorized JavaScript origins must be `http://localhost` and `http://localhost:2026`. The client ID is public. The client secret is not needed, so never put it in this project.
+- `playlistId`: the part after `list=` in the playlist's link.
+
+Good to know:
+
+- Google opens a window to sign in. The sign-in stays only in the page's memory, so it ends when the page is closed or reloaded, or when Google's access expires.
+- Google has no permission for a single playlist, so its window asks to manage the whole YouTube account. The radio only reads and adds to the playlist above. Access can be removed at https://myaccount.google.com/permissions.
+- A song that is already in the playlist is not added again. Each new song costs 51 of the 10,000 free daily units, which is about 196 songs a day.
+
 ## Stations and songs
 
 `public/stations.js` holds 24 stations. The numbers follow the order of the in-game radio wheel, with the two unlockable ones, The Vault Radio and The Sniper of La Perle, at the end.
