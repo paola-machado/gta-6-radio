@@ -376,8 +376,7 @@ main {
   border: 0;
 }
 
-.stations legend,
-.schedule h2 {
+.stations legend {
   padding: 0;
   font-size: 1.75rem;
   font-weight: 700;
@@ -483,52 +482,6 @@ main {
   white-space: nowrap;
 }
 
-.schedule {
-  max-width: 48rem;
-}
-
-.program {
-  margin-top: 1rem;
-  list-style: none;
-}
-
-.program-item {
-  display: grid;
-  grid-template-columns: 5.5rem minmax(0, 1fr) auto;
-  gap: 0.5rem;
-  align-items: baseline;
-  padding: 0.5rem 1.25rem;
-}
-
-.program-item[aria-current] {
-  padding-block: 1rem;
-  background: var(--panel);
-}
-
-.program-time,
-.program-artist {
-  color: var(--text-soft);
-}
-
-.program-time {
-  font-variant-numeric: tabular-nums;
-}
-
-.program-title,
-.program-artist {
-  display: block;
-}
-
-.program-title {
-  font-size: 1.125rem;
-  font-weight: 700;
-}
-
-.program-now {
-  color: var(--sun);
-  font-weight: 700;
-}
-
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -617,8 +570,7 @@ main {
     border: 1px solid CanvasText;
   }
 
-  .preset:has(:checked),
-  .program-item[aria-current] {
+  .preset:has(:checked) {
     outline: 3px solid Highlight;
     outline-offset: -3px;
   }

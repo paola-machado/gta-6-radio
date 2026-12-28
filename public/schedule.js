@@ -9,12 +9,6 @@ export function getBroadcast({ tracks }, now) {
 
   const current = tracks[index];
   const elapsed = (now - startsAt) / 1000;
-  let nextStart = startsAt;
-  const program = [...tracks.slice(index), ...tracks.slice(0, index)].map((track) => {
-    const entry = { ...track, startsAt: nextStart };
-    nextStart += track.duration * 1000;
-    return entry;
-  });
 
-  return { current, startsAt, elapsed, remaining: current.duration - elapsed, program };
+  return { current, startsAt, elapsed, remaining: current.duration - elapsed };
 }

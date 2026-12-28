@@ -10,7 +10,6 @@ const tuneDelay = 250;
 const unavailableCodes = [100, 101, 150];
 
 const $ = (id) => document.getElementById(id);
-const clockFormat = new Intl.DateTimeFormat(undefined, { hour: '2-digit', minute: '2-digit' });
 
 const saved = loadSettings();
 let station =
@@ -23,7 +22,7 @@ let player;
 let lastSync = 0;
 let loadedStart;
 let tuneTimer;
-let shownProgram;
+let shownTrack;
 
 const describeTrack = (track) =>
   track.artist ? `${track.title} by ${track.artist}` : track.title;
@@ -85,32 +84,13 @@ function buildPresets() {
   }
 }
 
-function renderProgram(program) {
-  $('program').replaceChildren(
-    ...program.map((track, index) => {
-      const item = createElement('li', 'program-item');
-      const time = createElement('time', 'program-time', clockFormat.format(track.startsAt));
-      time.dateTime = new Date(track.startsAt).toISOString();
-      const name = createElement('span', 'program-track');
-      name.append(createElement('span', 'program-title', track.title));
-      if (track.artist) name.append(' ', createElement('span', 'program-artist', track.artist));
-      item.append(time, name);
-      if (index === 0) {
-        item.setAttribute('aria-current', 'true');
-        item.append(createElement('span', 'program-now', 'On now'));
-      }
-      return item;
-    }),
-  );
-}
-
 function render() {
   const now = Date.now();
-  const { current, startsAt, elapsed, remaining, program } = getBroadcast(station, now);
-  const programKey = `${station.id}-${startsAt}`;
+  const { current, startsAt, elapsed, remaining } = getBroadcast(station, now);
+  const trackKey = `${station.id}-${startsAt}`;
 
-  if (programKey !== shownProgram) {
-    shownProgram = programKey;
+  if (trackKey !== shownTrack) {
+    shownTrack = trackKey;
     document.documentElement.style.setProperty('--station', station.color);
     $('sun').style.left = getDialPosition(station.channel);
     $('reflection').style.left = getDialPosition(station.channel);
@@ -123,7 +103,6 @@ function render() {
     setText($('track-artist'), current.artist ?? '');
     setText($('announcement'), `${station.name}. ${describeTrack(current)}.`);
     document.title = `${current.title}, ${station.name}`;
-    renderProgram(program);
   }
 
   $('progress').style.transform = `scaleX(${elapsed / (elapsed + remaining)})`;

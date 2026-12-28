@@ -14,6 +14,7 @@ const at = (seconds) => getBroadcast(station, seconds * 1000);
 test('finds the song on air and how far into it the station is', () => {
   const broadcast = at(120);
   assert.equal(broadcast.current.title, 'Second');
+  assert.equal(broadcast.startsAt, 100_000);
   assert.equal(broadcast.elapsed, 20);
   assert.equal(broadcast.remaining, 130);
 });
@@ -27,14 +28,6 @@ test('loops back to the first song after the last one', () => {
   assert.equal(at(299).current.title, 'Third');
   assert.equal(at(300).current.title, 'First');
   assert.equal(at(300 * 1000 + 120).current.title, 'Second');
-});
-
-test('lists one full loop, starting with the song on air', () => {
-  assert.deepEqual(at(120).program.map((entry) => entry.title), ['Second', 'Third', 'First']);
-});
-
-test('gives each program entry the clock time it starts at', () => {
-  assert.deepEqual(at(420).program.map((entry) => entry.startsAt), [400_000, 550_000, 600_000]);
 });
 
 test('keeps the same start time for as long as a song is on', () => {
