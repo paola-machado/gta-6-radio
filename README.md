@@ -66,3 +66,7 @@ Stations and songs are in `lib/stations.ts`. Each song has a YouTube video id, i
 ## Credits
 
 A personal fan project, not affiliated with Rockstar Games. Music plays through the official YouTube player. Song lists come from [VICE](https://www.vice.com/en/article/gta-6-radio-songs-list/), [GTABase](https://www.gtabase.com/gta-6/radio-stations/) and [musicexp](https://musicexp.substack.com/p/a-complete-list-of-every-track-in). A few songs are missing or play in another version, because YouTube does not have the original.
+
+## License
+
+The code is under the [MIT License](LICENSE). The license does not cover the VI logo, the palm artwork or the game's names, which belong to Rockstar Games, or the music, which belongs to its owners.

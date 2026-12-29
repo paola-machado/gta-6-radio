@@ -2,6 +2,7 @@
   "name": "gta-6-radio",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "An in-game style radio: stations keep playing on a loop, whether or not you are listening.",
   "type": "module",
   "engines": {
